@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NRT Study Zone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>📚 NRT Study Zone</h1>
+        <p>Learn Today, Lead Tomorrow</p>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#classes">Classes</a>
+        <a href="#computer">Computer Science</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <section class="hero">
+        <h2>Welcome to NRT Study Zone</h2>
+        <p>आपकी पढ़ाई, आपकी सफलता!</p>
+        <input type="text" id="search"
+        placeholder="Search Subject or Notes...">
+    </section>
+
+    <section id="classes" class="container">
+        <h2>📖 Select Your Class</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Class 10th</h3>
+                <p>Bihar Board Study Material</p>
+                <button onclick="openClass('10')">
+                    Explore Now
+                </button>
+            </div>
+
+            <div class="card">
+                <h3>Class 11th</h3>
+                <p>Science | Commerce | Arts</p>
+                <button onclick="openClass('11')">
+                    Explore Now
+                </button>
+            </div>
+
+            <div class="card">
+                <h3>Class 12th</h3>
+                <p>Science | Commerce | Arts</p>
+                <button onclick="openClass('12')">
+                    Explore Now
+                </button>
+            </div>
+
+            <div class="card" id="computer">
+                <h3>Computer Science</h3>
+                <p>Basic to Advanced</p>
+                <button onclick="openClass('computer')">
+                    Explore Now
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="results" class="container">
+        <h2>📚 Available Study Material</h2>
+        <div id="notes-list"></div>
+    </section>
+
+    <footer id="about">
+        <h3>NRT Study Zone</h3>
+        <p>Learn Today, Lead Tomorrow</p>
+        <p>© 2026 NRT Study Zone</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
