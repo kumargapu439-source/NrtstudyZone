@@ -1,0 +1,730 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 01 - Computer Fundamentals | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:Arial,sans-serif;
+ background:#f1f5ff;color:#26334d;line-height:1.8
+}
+header{
+ background:linear-gradient(120deg,#172554,#2563eb,#7e22ce);
+ color:white;text-align:center;padding:40px 15px;
+ border-radius:0 0 25px 25px
+}
+header h1{font-size:30px;line-height:1.4}
+header p{margin-top:8px}
+.container{max-width:1000px;margin:auto;padding:16px}
+.card{
+ background:white;padding:22px;margin:20px 0;
+ border-radius:16px;box-shadow:0 5px 18px #1e3a8a12;
+ border-left:6px solid #3b82f6;scroll-margin-top:15px
+}
+h2{color:#1d4ed8;margin-bottom:12px;font-size:23px}
+h3{color:#6d28d9;margin:15px 0 7px}
+p{margin:8px 0}
+ul,ol{padding-left:25px;margin:8px 0}
+li{margin:5px 0}
+.tag{
+ display:inline-block;background:#dbeafe;color:#1e40af;
+ padding:4px 12px;border-radius:20px;font-size:13px;
+ font-weight:bold;margin-bottom:10px
+}
+.example{
+ background:#eff6ff;border-left:5px solid #3b82f6;
+ border-radius:10px;padding:15px;margin-top:13px
+}
+.teacher{
+ background:#fff7d6;border-left:5px solid #f59e0b;
+ border-radius:10px;padding:15px;margin-top:13px
+}
+.fact{
+ background:#ecfdf5;border-left:5px solid #10b981;
+ border-radius:10px;padding:15px;margin-top:13px
+}
+.warning{
+ background:#fff1f2;border-left:5px solid #f43f5e;
+ border-radius:10px;padding:15px;margin-top:13px
+}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:12px;margin-top:15px
+}
+.mini{
+ background:#f5f3ff;padding:15px;border-radius:12px;
+ border:1px solid #ddd6fe;text-align:center
+}
+.mini b{color:#6d28d9}
+.diagram{
+ display:flex;flex-wrap:wrap;justify-content:center;
+ align-items:center;gap:10px;margin:20px 0
+}
+.diagram div{
+ background:#dbeafe;color:#1e40af;padding:14px;
+ border-radius:12px;text-align:center;font-weight:bold;
+ min-width:115px
+}
+.arrow{font-size:24px;color:#7c3aed}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #dbeafe;padding:10px;text-align:left}
+th{background:#dbeafe;color:#1e3a8a}
+tr:nth-child(even){background:#f8faff}
+.navlinks{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.navlinks a,button{
+ display:inline-block;background:#2563eb;color:white;
+ padding:9px 13px;border-radius:9px;text-decoration:none;
+ border:0;font-weight:bold;cursor:pointer;font-size:14px
+}
+.navlinks a:hover,button:hover{background:#1e40af}
+.question{
+ padding:15px;background:#f8fafc;border-radius:12px;
+ margin:15px 0;border:1px solid #dbeafe
+}
+.option{
+ display:block;padding:8px 10px;margin:7px 0;
+ background:#eaf1ff;border-radius:8px;cursor:pointer
+}
+.option input{margin-right:8px}
+.result{font-weight:bold;margin-top:15px;padding:12px;border-radius:9px}
+.progress-bg{background:#dbeafe;height:13px;border-radius:20px;overflow:hidden;margin-top:10px}
+.progress{width:0%;height:100%;background:#16a34a;transition:.3s}
+.back{display:inline-block;margin:20px 0}
+footer{text-align:center;padding:25px;color:#64748b}
+@media(max-width:600px){
+ header h1{font-size:24px}
+ .card{padding:16px}
+ h2{font-size:20px}
+ table{font-size:13px}
+ th,td{padding:7px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div>🎓 NRT DIGITAL CLASSROOM</div>
+ <h1>💻 Chapter 01: Computer Fundamentals</h1>
+ <p>कंप्यूटर की बुनियादी जानकारी | Basic to Advanced</p>
+ <p>📚 Learn • Understand • Practice</p>
+</header>
+
+<div class="container">
+
+<!-- CHAPTER INTRODUCTION -->
+<div class="card" id="intro">
+ <span class="tag">WELCOME STUDENTS</span>
+  <h2>🌟 इस Chapter में आपका स्वागत है!</h2>
+ <p>बच्चों! आज हम एक ऐसी मशीन के बारे में पढ़ेंगे जिसका उपयोग आज लगभग हर क्षेत्र में किया जाता है। इस मशीन का नाम है <b>Computer (कंप्यूटर)</b>।</p>
+ <p>आपने मोबाइल, ATM, लैपटॉप या स्कूल में कंप्यूटर जरूर देखा होगा। क्या आपने कभी सोचा है कि ये मशीन काम कैसे करती है?</p>
+ <p>आज हम इन सभी सवालों के जवाब बहुत आसान भाषा में सीखेंगे।</p>
+
+ <div class="teacher">
+  <b>🧑‍🏫 Teacher's Explanation:</b>
+  बच्चों से पूछें – आपने कंप्यूटर कहाँ-कहाँ देखा है? घर में, स्कूल में, बैंक में या दुकान पर? उनके जवाब सुनकर पाठ शुरू करें।
+ </div>
+</div>
+
+<!-- NAVIGATION -->
+
+<!-- NAVIGATION -->
+<div class="card">
+    <h2>📚 Chapter Topics</h2>
+    <p>जिस Topic को पढ़ना चाहते हैं, उस पर क्लिक करें।</p>
+
+    <div class="navlinks">
+        <a href="#intro">Introduction</a>
+        <a href="#topic1">Computer Introduction</a>
+        <a href="#topic2">Computer Definition</a>
+        <a href="#topic3">Data</a>
+        <a href="#topic4">Information</a>
+        <a href="#topic5">IPO Cycle</a>
+        <a href="#topic6">Characteristics</a>
+        <a href="#topic7">Limitations</a>
+        <a href="#topic8">History</a>
+        <a href="#topic9">Generations</a>
+        <a href="#topic10">Types</a>
+        <a href="#topic11">Hardware</a>
+        <a href="#topic12">Software</a>
+        <a href="#topic13">Uses</a>
+        <a href="#topic14">Vocabulary</a>
+        <a href="#revision">Quick Revision</a>
+        <a href="#quiz">MCQ Quiz</a>
+        <a href="#practice">Practice Questions</a>
+        <a href="#progress">Quiz Progress</a>
+    </div>
+</div>
+
+<!-- TOPIC 1 -->
+<div class="card" id="topic1">
+ <span class="tag">TOPIC 01</span>
+ <h2>📖 Computer का परिचय (Introduction)</h2>
+ <p>Computer एक आधुनिक इलेक्ट्रॉनिक मशीन है। आज इसका उपयोग पढ़ाई, बैंक, रेलवे, अस्पताल, कार्यालय, दुकान और घरों में किया जाता है।</p>
+
+ <h3>Computer शब्द का अर्थ</h3>
+ <p>Computer शब्द का संबंध अंग्रेजी के <b>Compute</b> शब्द से है, जिसका अर्थ है गणना करना (To Calculate)।</p>
+
+ <h3>Computer का उपयोग क्यों किया जाता है?</h3>
+ <ul>
+  <li>तेजी से गणना करने के लिए।</li>
+  <li>जानकारी सुरक्षित रखने के लिए।</li>
+  <li>दस्तावेज बनाने के लिए।</li>
+  <li>इंटरनेट के माध्यम से जानकारी प्राप्त करने के लिए।</li>
+  <li>फोटो, वीडियो और डिजाइन बनाने के लिए।</li>
+ </ul>
+
+ <div class="example">
+  <b>💡 उदाहरण:</b>
+  जब दुकानदार कंप्यूटर में सामान की कीमत और संख्या दर्ज करता है, तो कंप्यूटर कुल कीमत निकालने में मदद करता है।
+ </div>
+
+ <div class="teacher">
+  <b>🧑‍🏫 बच्चों से पूछें:</b> क्या आपने कभी दुकान पर बिल बनते देखा है? दुकानदार बिल बनाने के लिए कंप्यूटर या बिलिंग मशीन का उपयोग कर सकता है।
+ </div>
+</div>
+
+<!-- TOPIC 2 -->
+<div class="card" id="topic2">
+ <span class="tag">TOPIC 02</span>
+ <h2>💻 Computer क्या है? (What is Computer?)</h2>
+
+ <p><b>English Definition:</b> A computer is an electronic device that accepts data, processes it according to instructions, stores it and produces information.</p>
+
+ <p><b>हिंदी परिभाषा:</b> कंप्यूटर एक इलेक्ट्रॉनिक उपकरण है जो दिए गए Data को निर्देशों के अनुसार Process करता है, जरूरत पड़ने पर Store करता है और परिणाम देता है।</p>
+
+ <h3>परिभाषा को आसान भाषा में समझें</h3>
+ <ul>
+  <li><b>Electronic Device:</b> बिजली से चलने वाला उपकरण।</li>
+  <li><b>Data:</b> कच्चे तथ्य या जानकारी।</li>
+  <li><b>Process:</b> Data पर काम करना।</li>
+  <li><b>Store:</b> जानकारी को सुरक्षित रखना।</li>
+  <li><b>Information:</b> उपयोगी परिणाम।</li>
+ </ul>
+
+ <div class="example">
+  <b>💡 उदाहरण:</b> आपने Calculator में 20 + 30 लिखा। Calculator ने गणना की और 50 दिखाया। यहाँ 20 और 30 Data हैं तथा 50 परिणाम है।
+ </div>
+
+ <div class="fact">
+  ⭐ याद रखें: Computer स्वयं से हर काम का निर्णय नहीं करता। वह दिए गए Program और Instructions के अनुसार काम करता है।
+ </div>
+</div>
+
+<!-- TOPIC 3 -->
+<div class="card" id="topic3">
+ <span class="tag">TOPIC 03</span>
+ <h2>📥 Data क्या है? (What is Data?)</h2>
+
+ <p><b>English:</b> Data is a collection of raw facts and figures.</p>
+ <p><b>हिंदी:</b> Data कच्चे तथ्यों, अंकों, शब्दों या संकेतों का समूह होता है, जिसे अभी व्यवस्थित करके उपयोगी जानकारी नहीं बनाया गया है।</p>
+
+ <h3>Data के उदाहरण</h3>
+ <ul>
+  <li>25</li>
+  <li>राम</li>
+  <li>भारत</li>
+  <li>90 अंक</li>
+  <li>17 दिसंबर</li>
+ </ul>
+
+ <div class="example">
+  <b>उदाहरण:</b> एक कक्षा के पाँच विद्यार्थियों के अंक हैं – 70, 80, 65, 90, 75। ये अंक Data हैं।
+ </div>
+
+ <h3>Data के कुछ सामान्य रूप</h3>
+ <div class="grid">
+  <div class="mini">🔢<br><b>Numbers</b><br>10, 20, 50</div>
+  <div class="mini">🔤<br><b>Text</b><br>राम, स्कूल</div>
+  <div class="mini">🖼️<br><b>Images</b><br>फोटो, चित्र</div>
+  <div class="mini">🎵<br><b>Audio</b><br>आवाज, संगीत</div>
+ </div>
+</div>
+
+<!-- TOPIC 4 -->
+<div class="card" id="topic4">
+ <span class="tag">TOPIC 04</span>
+ <h2>📊 Information क्या है?</h2>
+
+ <p><b>English:</b> Information is processed and organized data that is meaningful and useful.</p>
+ <p><b>हिंदी:</b> जब Data को व्यवस्थित करके Process किया जाता है और उससे कोई उपयोगी अर्थ निकलता है, तो उसे Information कहते हैं।</p>
+
+ <div class="example">
+  <b>उदाहरण:</b>
+  <p>Data: 70, 80, 65, 90, 75</p>
+  <p>Information: पाँच विद्यार्थियों के अंकों का कुल योग 380 है और औसत 76 है।</p>
+ </div>
+
+ <h3>Data और Information में अंतर</h3>
+ <table>
+  <tr><th>Data</th><th>Information</th></tr>
+  <tr><td>कच्चे तथ्य होते हैं।</td><td>उपयोगी और व्यवस्थित परिणाम होता है।</td></tr>
+  <tr><td>अकेले में अर्थ स्पष्ट न हो।</td><td>अर्थ स्पष्ट होता है।</td></tr>
+  <tr><td>उदाहरण: 50, 60, 70</td><td>औसत अंक: 60</td></tr>
+ </table>
+</div>
+
+<!-- TOPIC 5 -->
+<div class="card" id="topic5">
+ <span class="tag">TOPIC 05</span>
+ <h2>⚙️ Computer कैसे काम करता है? (IPO Cycle)</h2>
+
+ <p>Computer सामान्य रूप से तीन मुख्य चरणों में काम करता है। इसे IPO Cycle कहते हैं।</p>
+
+ <div class="diagram">
+  <div>📥 INPUT<br><small>Data देना</small></div>
+  <span class="arrow">➜</span>
+  <div>⚙️ PROCESS<br><small>Data पर काम</small></div>
+  <span class="arrow">➜</span>
+  <div>📤 OUTPUT<br><small>परिणाम मिलना</small></div>
+ </div>
+
+ <h3>1. Input (इनपुट)</h3>
+ <p>Computer को Data या निर्देश देना Input कहलाता है।</p>
+ <p><b>उदाहरण:</b> Keyboard से अपना नाम लिखना।</p>
+
+ <h3>2. Process (प्रोसेस)</h3>
+ <p>दिए गए Data पर निर्देशों के अनुसार काम करना Processing कहलाता है।</p>
+ <p><b>उदाहरण:</b> Computer द्वारा दो संख्याओं को जोड़ना।</p>
+
+ <h3>3. Output (आउटपुट)</h3>
+ <p>Processing के बाद मिलने वाला परिणाम Output कहलाता है।</p>
+ <p><b>उदाहरण:</b> Monitor पर उत्तर 100 दिखाई देना।</p>
+
+ <div class="teacher">
+  <b>🧑‍🏫 Class Activity:</b> बच्चों से पूछें – अगर हम Calculator में 5 + 5 डालें, तो Input क्या होगा, Process क्या होगा और Output क्या होगा?
+ </div>
+</div>
+
+<!-- TOPIC 6 -->
+<div class="card" id="topic6">
+ <span class="tag">TOPIC 06</span>
+ <h2>⭐ Computer की विशेषताएँ (Characteristics)</h2>
+
+ <h3>1. Speed (गति)</h3>
+ <p>Computer बहुत तेजी से काम कर सकता है।</p>
+
+ <h3>2. Accuracy (शुद्धता)</h3>
+ <p>सही Data और सही Instructions मिलने पर Computer सही परिणाम देता है।</p>
+
+ <h3>3. Storage (संग्रहण)</h3>
+ <p>Computer में बहुत सारी जानकारी सुरक्षित रखी जा सकती है।</p>
+
+ <h3>4. Diligence (लगातार काम करना)</h3>
+ <p>Computer को पर्याप्त बिजली और सही कार्य-स्थिति मिले, तो वह लंबे समय तक बिना थके काम कर सकता है।</p>
+
+ <h3>5. Versatility (बहुउपयोगिता)</h3>
+ <p>Computer से अलग-अलग प्रकार के काम किए जा सकते हैं।</p>
+
+ <h3>6. Automation (स्वचालन)</h3>
+ <p>एक बार सही Program और निर्देश मिलने पर Computer कई काम अपने आप कर सकता है।</p>
+
+ <div class="fact">
+  ⭐ Interesting Fact: Computer बहुत तेज और सटीक हो सकता है, लेकिन गलत Data या गलत Instructions मिलने पर गलत परिणाम भी दे सकता है।
+ </div>
+</div>
+
+<!-- TOPIC 7 -->
+<div class="card" id="topic7">
+ <span class="tag">TOPIC 07</span>
+ <h2>⚠️ Computer की सीमाएँ (Limitations)</h2>
+
+ <p>Computer उपयोगी मशीन है, लेकिन इसकी कुछ सीमाएँ भी होती हैं।</p>
+
+ <ul>
+  <li>Computer को काम करने के लिए बिजली या बैटरी की जरूरत होती है।</li>
+  <li>यह दिए गए Program और Instructions के अनुसार काम करता है।</li>
+  <li>गलत Data मिलने पर गलत परिणाम दे सकता है।</li>
+  <li>Computer में मनुष्य जैसी भावनाएँ नहीं होतीं।</li>
+  <li>कई कामों के लिए मनुष्य द्वारा सही निर्देश और निगरानी जरूरी होती है।</li>
+ </ul>
+
+ <div class="example">
+  <b>उदाहरण:</b> यदि Calculator में 10 + 5 की जगह गलती से 10 + 8 लिख दिया जाए, तो परिणाम उसी गलत Input के अनुसार आएगा।
+ </div>
+</div>
+
+<!-- TOPIC 8 -->
+<div class="card" id="topic8">
+ <span class="tag">TOPIC 08</span>
+ <h2>📜 Computer का इतिहास (History)</h2>
+
+ <p>Computer का विकास एक दिन में नहीं हुआ। गणना करने के लिए मनुष्य ने पहले साधारण उपकरण बनाए और धीरे-धीरे आधुनिक Computer विकसित किए।</p>
+
+ <h3>1. Abacus</h3>
+ <p>Abacus एक प्राचीन गणना उपकरण है। इसका उपयोग गिनती और गणना करने के लिए किया जाता था।</p>
+
+ <h3>2. Pascaline</h3>
+ <p>Blaise Pascal ने 17वीं शताब्दी में एक यांत्रिक गणना मशीन बनाई, जिसे Pascaline कहा जाता है।</p>
+
+ <h3>3. Analytical Engine</h3>
+ <p>Charles Babbage ने Analytical Engine की योजना बनाई थी। उन्हें अक्सर Father of Computer कहा जाता है।</p>
+
+ <h3>4. Ada Lovelace</h3>
+ <p>Ada Lovelace को शुरुआती Computer Programming के इतिहास में महत्वपूर्ण स्थान प्राप्त है।</p>
+
+ <h3>5. ENIAC</h3>
+ <p>ENIAC शुरुआती बड़े Electronic General-Purpose Computers में से एक था।</p>
+
+ <div class="fact">
+  ⭐ याद रखें: Charles Babbage को आधुनिक Computer की अवधारणा के विकास में उनके योगदान के कारण Father of Computer कहा जाता है।
+ </div>
+</div>
+
+<!-- TOPIC 9 -->
+<div class="card" id="topic9">
+ <span class="tag">TOPIC 09</span>
+ <h2>💻 Computer की पीढ़ियाँ (Generations)</h2>
+
+ <p>Computer के विकास को समझाने के लिए उन्हें सामान्यतः पाँच पीढ़ियों में बाँटा जाता है। हर पीढ़ी में तकनीक में बदलाव आया।</p>
+
+ <h3>1. First Generation (प्रथम पीढ़ी)</h3>
+ <p><b>मुख्य तकनीक:</b> Vacuum Tubes</p>
+ <p>ये Computer आकार में बहुत बड़े होते थे और अधिक बिजली का उपयोग करते थे।</p>
+
+ <h3>2. Second Generation (द्वितीय पीढ़ी)</h3>
+ <p><b>मुख्य तकनीक:</b> Transistors</p>
+ <p>Transistors के उपयोग से Computer पहले की तुलना में छोटे और अधिक भरोसेमंद बने।</p>
+
+ <h3>3. Third Generation (तृतीय पीढ़ी)</h3>
+ <p><b>मुख्य तकनीक:</b> Integrated Circuits (IC)</p>
+ <p>एक छोटे Chip में कई Electronic Components लगाए जाने लगे।</p>
+
+ <h3>4. Fourth Generation (चतुर्थ पीढ़ी)</h3>
+ <p><b>मुख्य तकनीक:</b> Microprocessor</p>
+ <p>Microprocessor के विकास से Personal Computers का उपयोग बढ़ा।</p>
+
+ <h3>5. Fifth Generation (पाँचवीं पीढ़ी)</h3>
+ <p><b>मुख्य क्षेत्र:</b> Artificial Intelligence और उन्नत Computing</p>
+ <p>इसमें बुद्धिमान प्रणालियों और नई Computing तकनीकों पर ध्यान दिया जाता है।</p>
+
+ <table>
+  <tr><th>पीढ़ी</th><th>मुख्य तकनीक</th></tr>
+  <tr><td>First</td><td>Vacuum Tubes</td></tr>
+  <tr><td>Second</td><td>Transistors</td></tr>
+  <tr><td>Third</td><td>Integrated Circuits</td></tr>
+  <tr><td>Fourth</td><td>Microprocessor</td></tr>
+  <tr><td>Fifth</td><td>AI और उन्नत Computing</td></tr>
+ </table>
+</div>
+
+<!-- TOPIC 10 -->
+<div class="card" id="topic10">
+ <span class="tag">TOPIC 10</span>
+ <h2>🖥️ Computer के प्रकार (Types of Computer)</h2>
+
+ <h3>1. Supercomputer</h3>
+ <p>बहुत जटिल और बड़ी गणनाओं के लिए उपयोग किया जाने वाला अत्यंत शक्तिशाली Computer।</p>
+ <p><b>उदाहरण:</b> मौसम और वैज्ञानिक अनुसंधान।</p>
+
+ <h3>2. Mainframe Computer</h3>
+ <p>बड़े संस्थानों में बहुत अधिक Data और कई Users के काम को संभालने के लिए उपयोग किया जाता है।</p>
+ <p><b>उदाहरण:</b> बड़े बैंक और संस्थान।</p>
+
+ <h3>3. Minicomputer</h3>
+ <p>यह एक ऐतिहासिक श्रेणी है, जिसका उपयोग मध्यम स्तर के Computing कार्यों में किया जाता था।</p>
+
+ <h3>4. Microcomputer</h3>
+ <p>व्यक्तिगत उपयोग के लिए बनाए गए छोटे Computer।</p>
+ <p><b>उदाहरण:</b> Desktop और Laptop।</p>
+</div>
+
+<!-- TOPIC 11 -->
+<div class="card" id="topic11">
+ <span class="tag">TOPIC 11</span>
+ <h2>🔧 Hardware क्या है? (Computer Hardware)</h2>
+
+ <p><b>English:</b> Hardware refers to the physical parts of a computer that we can see and touch.</p>
+ <p><b>हिंदी:</b> Computer के वे सभी भाग जिन्हें हम देख और छू सकते हैं, Hardware कहलाते हैं।</p>
+
+ <div class="grid">
+  <div class="mini">⌨️<br><b>Keyboard</b><br>लिखने के लिए</div>
+  <div class="mini">🖱️<br><b>Mouse</b><br>चयन करने के लिए</div>
+  <div class="mini">🖥️<br><b>Monitor</b><br>परिणाम देखने के लिए</div>
+  <div class="mini">🖨️<br><b>Printer</b><br>प्रिंट निकालने के लिए</div>
+ </div>
+
+ <h3>Hardware के मुख्य प्रकार</h3>
+ <ul>
+  <li><b>Input Devices:</b> Keyboard, Mouse, Scanner</li>
+  <li><b>Output Devices:</b> Monitor, Printer, Speaker</li>
+  <li><b>Processing Device:</b> CPU</li>
+  <li><b>Storage Devices:</b> Hard Disk, SSD, Pen Drive</li>
+ </ul>
+</div>
+
+<!-- TOPIC 12 -->
+<div class="card" id="topic12">
+ <span class="tag">TOPIC 12</span>
+ <h2>💿 Software क्या है? (Computer Software)</h2>
+
+ <p><b>English:</b> Software is a set of programs and instructions that tells a computer what to do.</p>
+ <p><b>हिंदी:</b> Software Programs और Instructions का समूह होता है, जो Computer को बताता है कि उसे क्या काम करना है।</p>
+
+ <h3>Software के प्रकार</h3>
+
+ <h3>1. System Software</h3>
+ <p>यह Computer के Hardware को नियंत्रित करने और दूसरे Programs को चलाने में मदद करता है।</p>
+ <p><b>उदाहरण:</b> Windows, Linux, Android।</p>
+
+ <h3>2. Application Software</h3>
+ <p>यह किसी विशेष काम को करने के लिए बनाया जाता है।</p>
+ <p><b>उदाहरण:</b> MS Word, Calculator, Paint, Web Browser।</p>
+
+ <div class="example">
+  <b>💡 आसान उदाहरण:</b> Keyboard Hardware है, जबकि उसमें लिखने के लिए उपयोग किया जाने वाला Text Editor Software है।
+ </div>
+
+ <h3>Hardware और Software में अंतर</h3>
+ <table>
+  <tr><th>Hardware</th><th>Software</th></tr>
+  <tr><td>देख और छू सकते हैं।</td><td>छू नहीं सकते।</td></tr>
+  <tr><td>भौतिक भाग होते हैं।</td><td>Programs और Instructions होते हैं।</td></tr>
+  <tr><td>उदाहरण: Mouse</td><td>उदाहरण: Paint</td></tr>
+ </table>
+</div>
+
+<!-- TOPIC 13 -->
+<div class="card" id="topic13">
+ <span class="tag">TOPIC 13</span>
+ <h2>🌍 Computer के उपयोग (Uses of Computer)</h2>
+
+ <div class="grid">
+  <div class="mini">🏫<br><b>Education</b><br>Online पढ़ाई और परिणाम</div>
+  <div class="mini">🏥<br><b>Hospital</b><br>मरीजों का Record</div>
+  <div class="mini">🏦<br><b>Banking</b><br>लेन-देन और हिसाब</div>
+  <div class="mini">🚆<br><b>Railway</b><br>Ticket Booking</div>
+  <div class="mini">🏢<br><b>Office</b><br>Documents और Reports</div>
+  <div class="mini">🎨<br><b>Designing</b><br>चित्र और Graphics</div>
+ </div>
+
+ <div class="teacher">
+  <b>🧑‍🏫 Class Activity:</b> बच्चों से अपने आसपास Computer के पाँच उपयोग बताने को कहें। उनके उत्तरों को Board पर लिखें।
+ </div>
+</div>
+
+<!-- TOPIC 14 -->
+<div class="card" id="topic14">
+ <span class="tag">TOPIC 14</span>
+ <h2>📘 महत्वपूर्ण Computer शब्दावली</h2>
+
+ <table>
+  <tr><th>English Word</th><th>हिंदी अर्थ</th></tr>
+  <tr><td>Computer</td><td>संगणक</td></tr>
+  <tr><td>Data</td><td>आँकड़े / कच्चे तथ्य</td></tr>
+  <tr><td>Information</td><td>सूचना</td></tr>
+  <tr><td>Input</td><td>निवेश / डेटा देना</td></tr>
+  <tr><td>Output</td><td>परिणाम</td></tr>
+  <tr><td>Process</td><td>प्रक्रिया</td></tr>
+  <tr><td>Storage</td><td>संग्रहण</td></tr>
+  <tr><td>Hardware</td><td>भौतिक भाग</td></tr>
+  <tr><td>Software</td><td>प्रोग्राम</td></tr>
+  <tr><td>Memory</td><td>स्मृति</td></tr>
+  <tr><td>Program</td><td>निर्देशों का समूह</td></tr>
+ </table>
+</div>
+
+<!-- QUICK REVISION -->
+<div class="card" id="revision">
+ <h2>⚡ Quick Revision – एक नजर में</h2> <ul>
+  <li>Computer एक Electronic Device है।</li>
+  <li>Data कच्चे तथ्यों का समूह है।</li>
+  <li>Information उपयोगी और Processed Data है।</li>
+  <li>IPO का अर्थ Input, Process और Output है।</li>
+  <li>CPU को सामान्यतः Computer का Brain कहा जाता है।</li>
+  <li>Hardware को देख और छू सकते हैं।</li>
+  <li>Software Programs और Instructions का समूह है।</li>
+  <li>Charles Babbage को Father of Computer कहा जाता है।</li>
+ </ul>
+</div>
+
+<!-- QUIZ -->
+<div class="card" id="quiz">
+ <span class="tag">TEST YOUR KNOWLEDGE</span>
+ <h2>🧠 Chapter 01 – MCQ Quiz</h2>
+ <p>बच्चों! अब देखते हैं कि आपने कितना सीखा। सभी सवालों के सही जवाब चुनें।</p>
+
+ <form id="quizForm">
+
+ <div class="question">
+ <b>1. Computer किस प्रकार का उपकरण है?</b>
+ <label class="option"><input type="radio" name="q1" value="a"> Electronic Device</label>
+ <label class="option"><input type="radio" name="q1" value="b"> Furniture</label>
+ <label class="option"><input type="radio" name="q1" value="c"> Vehicle</label>
+ </div>
+
+ <div class="question">
+ <b>2. Data क्या होता है?</b>
+ <label class="option"><input type="radio" name="q2" value="a"> केवल परिणाम</label>
+ <label class="option"><input type="radio" name="q2" value="b"> कच्चे तथ्य</label>
+ <label class="option"><input type="radio" name="q2" value="c"> केवल Software</label>
+ </div>
+
+ <div class="question">
+ <b>3. IPO में I का अर्थ क्या है?</b>
+ <label class="option"><input type="radio" name="q3" value="a"> Internet</label>
+ <label class="option"><input type="radio" name="q3" value="b"> Information</label>
+ <label class="option"><input type="radio" name="q3" value="c"> Input</label>
+ </div>
+
+ <div class="question">
+ <b>4. Computer का Brain किसे कहा जाता है?</b>
+ <label class="option"><input type="radio" name="q4" value="a"> Mouse</label>
+ <label class="option"><input type="radio" name="q4" value="b"> CPU</label>
+ <label class="option"><input type="radio" name="q4" value="c"> Keyboard</label>
+ </div>
+
+ <div class="question">
+ <b>5. Computer की प्रथम पीढ़ी में किसका उपयोग हुआ?</b>
+ <label class="option"><input type="radio" name="q5" value="a"> Vacuum Tubes</label>
+ <label class="option"><input type="radio" name="q5" value="b"> Transistors</label>
+ <label class="option"><input type="radio" name="q5" value="c"> Microprocessor</label>
+ </div>
+
+ <div class="question">
+ <b>6. Keyboard किसका उदाहरण है?</b>
+ <label class="option"><input type="radio" name="q6" value="a"> Output Device</label>
+ <label class="option"><input type="radio" name="q6" value="b"> Storage Device</label>
+ <label class="option"><input type="radio" name="q6" value="c"> Input Device</label>
+ </div>
+
+ <div class="question">
+ <b>7. इनमें से कौन Software है?</b>
+ <label class="option"><input type="radio" name="q7" value="a"> Mouse</label>
+ <label class="option"><input type="radio" name="q7" value="b"> Windows</label>
+ <label class="option"><input type="radio" name="q7" value="c"> Monitor</label>
+ </div>
+
+ <div class="question">
+ <b>8. Computer के जनक किसे कहा जाता है?</b>
+ <label class="option"><input type="radio" name="q8" value="a"> Charles Babbage</label>
+ <label class="option"><input type="radio" name="q8" value="b"> Isaac Newton</label>
+ <label class="option"><input type="radio" name="q8" value="c"> Albert Einstein</label>
+ </div>
+
+ <div class="question">
+ <b>9. Output का उदाहरण क्या है?</b>
+ <label class="option"><input type="radio" name="q9" value="a"> Keyboard से लिखना</label>
+ <label class="option"><input type="radio" name="q9" value="b"> Monitor पर परिणाम देखना</label>
+ <label class="option"><input type="radio" name="q9" value="c"> Mouse चलाना</label>
+ </div>
+
+ <div class="question">
+ <b>10. इनमें से कौन-सा Computer का उपयोग है?</b>
+ <label class="option"><input type="radio" name="q10" value="a"> Online पढ़ाई</label>
+ <label class="option"><input type="radio" name="q10" value="b"> बैंकिंग</label>
+ <label class="option"><input type="radio" name="q10" value="c"> दोनों</label>
+ </div>
+
+ <button type="button" onclick="checkQuiz()">✅ Submit Quiz</button>
+ <button type="reset" onclick="resetQuiz()">🔄 Try Again</button>
+ </form>
+
+ <div id="result" class="result"></div>
+</div>
+
+<!-- PRACTICE -->
+<div class="card">
+ <h2>✍️ Subjective Practice Questions</h2>
+
+ <h3>Very Short Answer Questions</h3>
+ <ol>
+  <li>Computer क्या है?</li>
+  <li>Data किसे कहते हैं?</li>
+  <li>Information क्या है?</li>
+  <li>CPU का पूरा नाम लिखिए।</li>
+  <li>Hardware का एक उदाहरण दीजिए।</li>
+ </ol>
+
+ <h3>Short Answer Questions</h3>
+ <ol>
+  <li>Data और Information में अंतर लिखिए।</li>
+  <li>IPO Cycle को उदाहरण सहित समझाइए।</li>
+  <li>Computer की चार विशेषताएँ लिखिए।</li>
+  <li>Hardware और Software में अंतर बताइए।</li>
+  <li>Computer के पाँच उपयोग लिखिए।</li>
+ </ol>
+
+ <h3>Long Answer Questions</h3>
+ <ol>
+  <li>Computer की पाँच पीढ़ियों को समझाइए।</li>
+  <li>Computer के प्रकारों का वर्णन कीजिए।</li>
+  <li>Computer की विशेषताओं और सीमाओं को समझाइए।</li>
+ </ol>
+</div>
+
+<!-- PROGRESS -->
+<div class="card">
+ <h2>🏆 आपकी Quiz Progress</h2>
+ <p id="progressText">Quiz पूरा करने के बाद आपका Score यहाँ दिखेगा।</p>
+ <div class="progress-bg">
+  <div class="progress" id="progressBar"></div>
+ </div>
+</div>
+
+<a class="back" href="computer.html">
+ <button type="button">⬅ Back to All Chapters</button>
+</a>
+
+</div>
+
+<footer>
+ © NRT Study Zone | Learn • Understand • Practice
+</footer>
+
+<script>
+function checkQuiz(){
+ const answers={
+  q1:"a",q2:"b",q3:"c",q4:"b",q5:"a",
+  q6:"c",q7:"b",q8:"a",q9:"b",q10:"c"
+ };
+
+ let score=0;
+ let attempted=0;
+
+ for(let q in answers){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected){
+   attempted++;
+   if(selected.value===answers[q])score++;
+  }
+ }
+
+ if(attempted<10){
+  document.getElementById("result").style.background="#fff7d6";
+  document.getElementById("result").innerHTML=
+  "⚠️ आपने "+attempted+"/10 सवाल हल किए हैं। कृपया सभी सवालों के जवाब दें।";
+  return;
+ }
+
+ const percent=score*10;
+ let message="अच्छी कोशिश! अभ्यास जारी रखें।";
+ if(score>=9)message="🏆 शानदार! बहुत बढ़िया!";
+ else if(score>=7)message="👏 बहुत अच्छा! आपकी तैयारी अच्छी है।";
+ else if(score>=5)message="👍 अच्छा प्रयास! थोड़ा और अभ्यास करें।";
+
+ document.getElementById("result").style.background="#ecfdf5";
+ document.getElementById("result").innerHTML=
+ "🎉 आपका Score: "+score+"/10<br>"+message;
+
+ document.getElementById("progressBar").style.width=percent+"%";
+ document.getElementById("progressText").innerText=
+ "आपकी Quiz Progress: "+percent+"%";
+}
+
+function resetQuiz(){
+ document.getElementById("result").innerHTML="";
+ document.getElementById("result").style.background="transparent";
+ document.getElementById("progressBar").style.width="0%";
+ document.getElementById("progressText").innerText=
+ "Quiz पूरा करने के बाद आपका Score यहाँ दिखेगा।";
+}
+</script>
+
+</body>
+</html>
