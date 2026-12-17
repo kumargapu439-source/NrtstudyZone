@@ -156,3 +156,17 @@ footer {
 #notes-list .card {
     border: 1px solid #e0e0e0;
 }
+a.card {
+    display: block;
+    text-decoration: none;
+    color: #222;
+    list-style: none;
+}
+
+a.card::before {
+    content: none !important;
+}
+
+a.card::after {
+    content: none !important;
+}
