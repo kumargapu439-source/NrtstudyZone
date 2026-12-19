@@ -1,0 +1,675 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 03 - Computer Software | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,"Noto Sans Devanagari",sans-serif;
+ background:#f3f6ff;color:#25324a;line-height:1.75
+}
+header{
+ background:linear-gradient(120deg,#172554,#2563eb,#7c3aed);
+ color:white;padding:24px 18px;text-align:center
+}
+header h1{font-size:27px}
+header p{margin-top:5px;color:#dbeafe}
+.topbar{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:12px 18px;background:white;
+ box-shadow:0 2px 10px #00000012;position:sticky;top:0;z-index:10
+}
+.topbar a{text-decoration:none;color:#2563eb;font-weight:bold}
+.menu-btn{
+ border:0;background:#2563eb;color:white;padding:9px 14px;
+ border-radius:8px;font-size:16px;cursor:pointer
+}
+.layout{
+ display:flex;max-width:1250px;margin:20px auto;gap:20px;
+ padding:0 14px;align-items:flex-start
+}
+.sidebar{
+ width:265px;flex-shrink:0;background:white;border-radius:14px;
+ padding:15px;box-shadow:0 4px 18px #0000000d;
+ position:sticky;top:75px
+}
+.folder-title{
+ background:linear-gradient(120deg,#1d4ed8,#7c3aed);
+ color:white;padding:13px;border-radius:10px;
+ font-weight:bold;margin-bottom:12px
+}
+.nav-btn{
+ width:100%;display:block;text-align:left;padding:11px 12px;
+ margin:7px 0;border:0;border-radius:9px;background:#f1f5f9;
+ color:#334155;font-size:14px;cursor:pointer
+}
+.nav-btn:hover,.nav-btn.active{
+ background:#dbeafe;color:#1d4ed8;font-weight:bold
+}
+.content{
+ flex:1;min-width:0;background:white;padding:24px;
+ border-radius:15px;box-shadow:0 4px 18px #0000000d
+}
+.group{display:none}
+.group.active{display:block}
+.chapter-label{
+ display:inline-block;padding:5px 12px;background:#ede9fe;
+ color:#6d28d9;border-radius:20px;font-size:13px;
+ font-weight:bold;margin-bottom:12px
+}
+h2{color:#1d4ed8;font-size:24px;margin-bottom:15px}
+h3{color:#6d28d9;margin:23px 0 10px;font-size:19px}
+p{margin:9px 0}
+.definition{
+ background:#eff6ff;border-left:5px solid #2563eb;
+ padding:14px;border-radius:9px;margin:14px 0
+}
+.example{
+ background:#ecfdf5;border-left:5px solid #10b981;
+ padding:13px;border-radius:9px;margin:12px 0
+}
+.important{
+ background:#fff7ed;border-left:5px solid #f97316;
+ padding:13px;border-radius:9px;margin:12px 0
+}
+.tip{
+ background:#f5f3ff;border-left:5px solid #8b5cf6;
+ padding:13px;border-radius:9px;margin:12px 0
+}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th{background:#2563eb;color:white}
+th,td{border:1px solid #dbe3f0;padding:10px;text-align:left}
+tr:nth-child(even){background:#f8faff}
+ul,ol{padding-left:23px;margin:9px 0}
+li{margin:6px 0}
+.topic-card{
+ background:#f8faff;border:1px solid #e2e8f0;
+ padding:14px;border-radius:10px;margin:12px 0
+}
+.topic-card strong{color:#1d4ed8}
+.navigation{
+ display:flex;justify-content:space-between;gap:10px;
+ margin-top:30px;padding-top:18px;border-top:1px solid #e2e8f0
+}
+.navigation button{
+ border:0;padding:11px 18px;border-radius:9px;
+ color:white;background:#2563eb;cursor:pointer;font-weight:bold
+}
+.navigation button:disabled{background:#cbd5e1;cursor:not-allowed}
+.question{
+ background:#f8fafc;border:1px solid #e2e8f0;
+ border-radius:10px;padding:14px;margin:14px 0
+}
+.question label{
+ display:block;padding:7px;margin:5px 0;border-radius:6px;cursor:pointer
+}
+.question label:hover{background:#eaf1ff}
+.submit-btn{
+ background:#059669;color:white;border:0;border-radius:9px;
+ padding:12px 22px;font-size:16px;cursor:pointer
+}
+.result{
+ margin-top:15px;padding:15px;border-radius:10px;
+ background:#ecfdf5;display:none
+}
+footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
+@media(max-width:800px){
+ .layout{display:block}
+ .sidebar{display:none;width:100%;position:static;margin-bottom:15px}
+ .sidebar.show{display:block}
+ .content{padding:17px}
+ header h1{font-size:22px}
+ h2{font-size:21px}
+ table{font-size:12px}
+ th,td{padding:7px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>💻 Computer Science</h1>
+ <p>Chapter 03 – Computer Software</p>
+ <p>Learn From Basic to Advanced | NRT Study Zone</p>
+</header>
+
+<div class="topbar">
+ <a href="computer.html">← Back to Chapters</a>
+ <button class="menu-btn" onclick="toggleMenu()">☰ Topics</button>
+</div>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+ <div class="folder-title">📁 Computer Software</div>
+ <button class="nav-btn active" onclick="openGroup(0)">01. Software की बुनियादी जानकारी</button>
+ <button class="nav-btn" onclick="openGroup(1)">02. System Software</button>
+ <button class="nav-btn" onclick="openGroup(2)">03. Application Software</button>
+ <button class="nav-btn" onclick="openGroup(3)">04. Utility और Programming Software</button>
+ <button class="nav-btn" onclick="openGroup(4)">05. महत्वपूर्ण बातें और अभ्यास</button>
+</aside>
+
+<main class="content">
+
+<!-- SECTION 1 -->
+<section class="group active">
+<span class="chapter-label">SECTION 01</span>
+<h2>📘 Software की बुनियादी जानकारी</h2>
+
+<h3>1. Software क्या है?</h3>
+<p>Software निर्देशों और Programs का एक समूह होता है, जिसकी सहायता से Computer अलग-अलग कार्य करता है। Software को हम देख सकते हैं और उपयोग कर सकते हैं, लेकिन इसे हाथ से छू नहीं सकते।</p>
+
+<div class="definition">
+<strong>English Definition:</strong><br>
+Software is a collection of programs and instructions that tells a computer what to do.
+</div>
+
+<div class="example">
+<strong>आसान उदाहरण:</strong><br>
+जब हम Computer में Paint खोलकर चित्र बनाते हैं, तो Paint एक Software है। इसी तरह Calculator, MS Word और Browser भी Software हैं।
+</div>
+
+<h3>2. Software की आवश्यकता क्यों होती है?</h3>
+<ul>
+<li>Computer को काम करने के निर्देश देने के लिए।</li>
+<li>Documents और Letters बनाने के लिए।</li>
+<li>गणना और हिसाब करने के लिए।</li>
+<li>Photo, Video और Music चलाने के लिए।</li>
+<li>Internet और Communication के लिए।</li>
+<li>Data को व्यवस्थित और सुरक्षित रखने के लिए।</li>
+</ul>
+
+<h3>3. Software के मुख्य प्रकार</h3>
+<table>
+<tr><th>Software का प्रकार</th><th>कार्य</th><th>उदाहरण</th></tr>
+<tr><td>System Software</td><td>Computer को चलाना और नियंत्रित करना</td><td>Windows, Linux</td></tr>
+<tr><td>Application Software</td><td>User के काम करना</td><td>MS Word, Paint</td></tr>
+<tr><td>Utility Software</td><td>Computer की देखभाल करना</td><td>Antivirus, Backup Tools</td></tr>
+<tr><td>Programming Software</td><td>Program बनाने में सहायता</td><td>Compiler, Code Editor</td></tr>
+</table>
+
+<h3>4. Hardware और Software का संबंध</h3>
+<p>Hardware और Software दोनों एक-दूसरे के बिना सामान्य Computer कार्य नहीं कर सकते। Hardware Computer के भौतिक भाग हैं और Software उसे निर्देश देता है।</p>
+
+<div class="example">
+<strong>उदाहरण:</strong><br>
+Keyboard Hardware है, जबकि उसमें लिखे गए अक्षरों को स्क्रीन पर दिखाने के लिए Operating System और अन्य Software काम करते हैं।
+</div>
+
+<table>
+<tr><th>Hardware</th><th>Software</th></tr>
+<tr><td>छू सकते हैं।</td><td>छू नहीं सकते।</td></tr>
+<tr><td>Physical Parts होते हैं।</td><td>Programs और Instructions होते हैं।</td></tr>
+<tr><td>Keyboard, Mouse</td><td>Windows, Paint</td></tr>
+</table>
+
+<div class="tip">
+<strong>याद रखने की Trick:</strong><br>
+Hardware = Computer का शरीर।<br>
+Software = Computer को काम करने के निर्देश।
+</div>
+</section>
+
+<!-- SECTION 2 -->
+<section class="group">
+<span class="chapter-label">SECTION 02</span>
+<h2>⚙️ System Software</h2>
+
+<h3>1. System Software क्या है?</h3>
+<p>System Software ऐसे Programs होते हैं जो Computer Hardware को नियंत्रित करते हैं और दूसरे Software को चलने के लिए वातावरण देते हैं।</p>
+
+<div class="definition">
+<strong>English Definition:</strong><br>
+System software is a set of programs that manages computer hardware and provides a platform for application software.
+</div>
+
+<div class="example">
+<strong>उदाहरण:</strong> Windows, Linux, macOS और Device Drivers.
+</div>
+
+<h3>2. Operating System क्या है?</h3>
+<p>Operating System एक System Software है जो User और Computer Hardware के बीच Interface का काम करता है। यह Computer के सभी प्रमुख कार्यों को व्यवस्थित करता है।</p>
+
+<div class="definition">
+<strong>English Definition:</strong><br>
+An Operating System is system software that manages computer hardware and software resources.
+</div>
+
+<h3>3. Operating System के मुख्य कार्य</h3>
+<div class="topic-card">
+<strong>① Memory Management</strong>
+<p>Computer की Memory का सही उपयोग और प्रबंधन करना।</p>
+</div>
+<div class="topic-card">
+<strong>② File Management</strong>
+<p>Files और Folders को बनाना, व्यवस्थित करना, खोलना और सुरक्षित रखना।</p>
+</div>
+<div class="topic-card">
+<strong>③ Device Management</strong>
+<p>Keyboard, Mouse, Printer आदि Devices का प्रबंधन करना।</p>
+</div>
+<div class="topic-card">
+<strong>④ Process Management</strong>
+<p>Computer में चल रहे Programs और Processes का प्रबंधन करना।</p>
+</div>
+<div class="topic-card">
+<strong>⑤ User Interface</strong>
+<p>User को Computer के साथ काम करने की सुविधा देना।</p>
+</div>
+
+<h3>4. Operating System के उदाहरण</h3>
+<table>
+<tr><th>Operating System</th><th>उपयोग</th></tr>
+<tr><td>Windows</td><td>Desktop और Laptop</td></tr>
+<tr><td>Linux</td><td>Computer और Server</td></tr>
+<tr><td>macOS</td><td>Apple Computer</td></tr>
+<tr><td>Android</td><td>Mobile और Tablet</td></tr>
+<tr><td>iOS</td><td>Apple iPhone</td></tr>
+</table>
+
+<h3>5. Language Translator क्या है?</h3>
+<p>Computer मुख्य रूप से Machine Language में निर्देश समझता है। लेकिन Programmer अक्सर High Level या Assembly Language में Program लिखते हैं। Language Translator इन भाषाओं को Machine Language में बदलने में सहायता करता है।</p>
+
+<h3>6. Language Translator के प्रकार</h3>
+<div class="topic-card">
+<strong>① Compiler:</strong>
+<p>Compiler पूरे Program को एक साथ Translate करता है और Errors की जानकारी देता है।</p>
+</div>
+<div class="topic-card">
+<strong>② Interpreter:</strong>
+<p>Interpreter Program को एक-एक Statement करके Translate और Execute करता है।</p>
+</div>
+<div class="topic-card">
+<strong>③ Assembler:</strong>
+<p>Assembler Assembly Language को Machine Language में बदलता है।</p>
+</div>
+
+<table>
+<tr><th>Compiler</th><th>Interpreter</th></tr>
+<tr><td>पूरे Program को एक साथ Translate करता है।</td><td>एक-एक Statement Translate करता है।</td></tr>
+<tr><td>अलग से Object Code बना सकता है।</td><td>आमतौर पर Statement के अनुसार Execute करता है।</td></tr>
+</table>
+
+<div class="important">
+<strong>महत्वपूर्ण:</strong> Operating System भी System Software का एक उदाहरण है।
+</div>
+</section>
+
+<!-- SECTION 3 -->
+<section class="group">
+<span class="chapter-label">SECTION 03</span>
+<h2>📝 Application Software</h2>
+
+<h3>1. Application Software क्या है?</h3>
+<p>Application Software ऐसे Programs होते हैं जिन्हें User के किसी विशेष काम को पूरा करने के लिए बनाया जाता है।</p>
+
+<div class="definition">
+<strong>English Definition:</strong><br>
+Application software is a program designed to perform specific tasks for users.
+</div>
+
+<div class="example">
+<strong>उदाहरण:</strong><br>
+Letter लिखने के लिए MS Word, Calculation के लिए Calculator और चित्र बनाने के लिए Paint का उपयोग किया जाता है।
+</div>
+
+<h3>2. Application Software के प्रकार</h3>
+
+<div class="topic-card">
+<strong>① General Purpose Software:</strong>
+<p>ऐसे Software जिनका उपयोग कई सामान्य कार्यों के लिए किया जा सकता है।</p>
+<p><b>उदाहरण:</b> MS Word, MS Excel, PowerPoint और Web Browser.</p>
+</div>
+
+<div class="topic-card">
+<strong>② Specific Purpose Software:</strong>
+<p>ऐसे Software जो किसी विशेष कार्य के लिए बनाए जाते हैं।</p>
+<p><b>उदाहरण:</b> Railway Reservation System, Billing Software और Payroll Software.</p>
+</div>
+
+<h3>3. कुछ महत्वपूर्ण Application Software</h3>
+<table>
+<tr><th>Software</th><th>कार्य</th></tr>
+<tr><td>MS Word</td><td>Document और Letter बनाना</td></tr>
+<tr><td>MS Excel</td><td>Calculation और Data Table बनाना</td></tr>
+<tr><td>PowerPoint</td><td>Presentation बनाना</td></tr>
+<tr><td>MS Paint</td><td>चित्र बनाना और Edit करना</td></tr>
+<tr><td>Web Browser</td><td>Internet पर Website खोलना</td></tr>
+<tr><td>Media Player</td><td>Audio और Video चलाना</td></tr>
+</table>
+
+<h3>4. General और Specific Software में अंतर</h3>
+<table>
+<tr><th>General Purpose</th><th>Specific Purpose</th></tr>
+<tr><td>कई सामान्य कार्य करता है।</td><td>किसी विशेष कार्य के लिए होता है।</td></tr>
+<tr><td>MS Word, Excel</td><td>Billing Software</td></tr>
+<tr><td>अलग-अलग Users उपयोग कर सकते हैं।</td><td>विशेष आवश्यकता के अनुसार बनाया जाता है।</td></tr>
+</table>
+
+<div class="tip">
+<strong>याद रखें:</strong><br>
+Application Software = User के काम का Software.
+</div>
+</section>
+
+<!-- SECTION 4 -->
+<section class="group">
+<span class="chapter-label">SECTION 04</span>
+<h2>🛠️ Utility और Programming Software</h2>
+
+<h3>1. Utility Software क्या है?</h3>
+<p>Utility Software ऐसे Programs होते हैं जो Computer की देखभाल, सुरक्षा और Performance को बेहतर बनाने में सहायता करते हैं।</p>
+
+<div class="definition">
+<strong>English Definition:</strong><br>
+Utility software is a type of software designed to maintain, protect and optimize a computer system.
+</div>
+
+<h3>2. Utility Software के उदाहरण</h3>
+
+<div class="topic-card">
+<strong>① Antivirus:</strong>
+<p>Computer को Virus और अन्य Malware से सुरक्षित रखने में सहायता करता है।</p>
+</div>
+<div class="topic-card">
+<strong>② Backup Software:</strong>
+<p>महत्वपूर्ण Files की अतिरिक्त Copy बनाने में मदद करता है।</p>
+</div>
+<div class="topic-card">
+<strong>③ Disk Cleanup:</strong>
+<p>अनावश्यक Temporary Files को हटाने में सहायता करता है।</p>
+</div>
+<div class="topic-card">
+<strong>④ File Compression:</strong>
+<p>Files का आकार कम करने और उन्हें व्यवस्थित रूप से रखने में मदद करता है।</p>
+</div>
+
+<h3>3. Programming Software क्या है?</h3>
+<p>Programming Software ऐसे Tools होते हैं जिनकी सहायता से Programmer Computer Programs लिखते, जाँचते और सुधारते हैं।</p>
+
+<div class="definition">
+<strong>English Definition:</strong><br>
+Programming software consists of tools used to create, test and maintain computer programs.
+</div>
+
+<h3>4. Programming Software के मुख्य Tools</h3>
+
+<div class="topic-card">
+<strong>① Code Editor:</strong>
+<p>इसका उपयोग Program का Code लिखने और Edit करने के लिए किया जाता है।</p>
+</div>
+<div class="topic-card">
+<strong>② Compiler:</strong>
+<p>Programming Language के Code को Machine Code में बदलने में मदद करता है।</p>
+</div>
+<div class="topic-card">
+<strong>③ Interpreter:</strong>
+<p>Program के Statements को एक-एक करके Translate और Execute करता है।</p>
+</div>
+<div class="topic-card">
+<strong>④ Debugger:</strong>
+<p>Program में मौजूद Errors को खोजने और ठीक करने में मदद करता है।</p>
+</div>
+
+<h3>5. तीनों Software में अंतर</h3>
+<table>
+<tr><th>प्रकार</th><th>मुख्य कार्य</th><th>उदाहरण</th></tr>
+<tr><td>System Software</td><td>Computer चलाना</td><td>Windows</td></tr>
+<tr><td>Application Software</td><td>User का काम करना</td><td>MS Word</td></tr>
+<tr><td>Utility Software</td><td>Computer की देखभाल</td><td>Antivirus</td></tr>
+<tr><td>Programming Software</td><td>Program बनाना</td><td>Code Editor</td></tr>
+</table>
+
+<div class="important">
+<strong>ध्यान दें:</strong> Software की कुछ Categories एक-दूसरे से जुड़ी हो सकती हैं। उदाहरण के लिए, Compiler को System Software या Programming Tool के रूप में वर्गीकृत किया जा सकता है।
+</div>
+</section>
+
+<!-- SECTION 5 -->
+<section class="group">
+<span class="chapter-label">SECTION 05</span>
+<h2>📚 महत्वपूर्ण बातें और अभ्यास</h2>
+
+<h3>1. Software की मुख्य विशेषताएँ</h3>
+<ul>
+<li>Software निर्देशों और Programs से बना होता है।</li>
+<li>इसे हाथ से छू नहीं सकते।</li>
+<li>यह Hardware को उपयोगी कार्य करने में मदद करता है।</li>
+<li>अलग-अलग कार्यों के लिए अलग Software होते हैं।</li>
+<li>Software को Install, Update और Uninstall किया जा सकता है।</li>
+</ul>
+
+<h3>2. महत्वपूर्ण शब्दावली</h3>
+<table>
+<tr><th>शब्द</th><th>पूरा नाम / अर्थ</th></tr>
+<tr><td>OS</td><td>Operating System</td></tr>
+<tr><td>GUI</td><td>Graphical User Interface</td></tr>
+<tr><td>CLI</td><td>Command Line Interface</td></tr>
+<tr><td>CPU</td><td>Central Processing Unit</td></tr>
+<tr><td>PC</td><td>Personal Computer</td></tr>
+<tr><td>MS</td><td>Microsoft</td></tr>
+</table>
+
+<h3>3. महत्वपूर्ण लघु प्रश्न-उत्तर</h3>
+
+<div class="question">
+<strong>प्रश्न 1. Software क्या है?</strong>
+<p>उत्तर: Software Programs और Instructions का समूह है, जो Computer को कार्य करने के निर्देश देता है।</p>
+</div>
+
+<div class="question">
+<strong>प्रश्न 2. Software के मुख्य प्रकार कौन-कौन से हैं?</strong>
+<p>उत्तर: System Software, Application Software, Utility Software और Programming Software.</p>
+</div>
+
+<div class="question">
+<strong>प्रश्न 3. Operating System क्या है?</strong>
+<p>उत्तर: Operating System एक System Software है जो Computer के Hardware और Software Resources का प्रबंधन करता है।</p>
+</div>
+
+<div class="question">
+<strong>प्रश्न 4. Operating System के दो उदाहरण दीजिए।</strong>
+<p>उत्तर: Windows और Linux.</p>
+</div>
+
+<div class="question">
+<strong>प्रश्न 5. Application Software क्या है?</strong>
+<p>उत्तर: ऐसे Programs जो User के विशेष कार्यों को पूरा करते हैं, Application Software कहलाते हैं।</p>
+</div>
+
+<div class="question">
+<strong>प्रश्न 6. MS Word का उपयोग किसलिए होता है?</strong>
+<p>उत्तर: Documents, Letters और अन्य Text Files बनाने के लिए।</p>
+</div>
+
+<div class="question">
+<strong>प्रश्न 7. Utility Software क्या है?</strong>
+<p>उत्तर: Computer की देखभाल, सुरक्षा और Performance में सहायता करने वाले Programs Utility Software कहलाते हैं।</p>
+</div>
+
+<div class="question">
+<strong>प्रश्न 8. Antivirus का क्या कार्य है?</strong>
+<p>उत्तर: Computer को Virus और Malware से सुरक्षित रखने में सहायता करना।</p>
+</div>
+
+<div class="question">
+<strong>प्रश्न 9. Compiler क्या है?</strong>
+<p>उत्तर: Compiler पूरे Program को एक साथ Translate करने वाला Language Translator है।</p>
+</div>
+
+<div class="question">
+<strong>प्रश्न 10. Hardware और Software में क्या अंतर है?</strong>
+<p>उत्तर: Hardware Computer के भौतिक भाग हैं जिन्हें छू सकते हैं, जबकि Software Programs और Instructions होते हैं जिन्हें छू नहीं सकते।</p>
+</div>
+
+<h3>4. Chapter 03 – MCQ Test</h3>
+<p>सभी प्रश्नों के सही उत्तर चुनें और Submit Test पर Click करें।</p>
+
+<form id="quizForm">
+
+<div class="question">
+<strong>1. Software क्या है?</strong>
+<label><input type="radio" name="q1" value="a"> Computer का भौतिक भाग</label>
+<label><input type="radio" name="q1" value="b"> Programs और Instructions का समूह</label>
+<label><input type="radio" name="q1" value="c"> केवल Keyboard</label>
+<label><input type="radio" name="q1" value="d"> केवल Monitor</label>
+</div>
+
+<div class="question">
+<strong>2. इनमें से कौन System Software है?</strong>
+<label><input type="radio" name="q2" value="a"> MS Paint</label>
+<label><input type="radio" name="q2" value="b"> MS Word</label>
+<label><input type="radio" name="q2" value="c"> Windows</label>
+<label><input type="radio" name="q2" value="d"> Calculator</label>
+</div>
+
+<div class="question">
+<strong>3. Operating System का उदाहरण कौन है?</strong>
+<label><input type="radio" name="q3" value="a"> Linux</label>
+<label><input type="radio" name="q3" value="b"> Mouse</label>
+<label><input type="radio" name="q3" value="c"> Printer</label>
+<label><input type="radio" name="q3" value="d"> Keyboard</label>
+</div>
+
+<div class="question">
+<strong>4. MS Word किस प्रकार का Software है?</strong>
+<label><input type="radio" name="q4" value="a"> System Software</label>
+<label><input type="radio" name="q4" value="b"> Application Software</label>
+<label><input type="radio" name="q4" value="c"> Hardware</label>
+<label><input type="radio" name="q4" value="d"> इनमें से कोई नहीं</label>
+</div>
+
+<div class="question">
+<strong>5. Antivirus किस प्रकार का Software है?</strong>
+<label><input type="radio" name="q5" value="a"> Utility Software</label>
+<label><input type="radio" name="q5" value="b"> Hardware</label>
+<label><input type="radio" name="q5" value="c"> केवल Application Software</label>
+<label><input type="radio" name="q5" value="d"> इनमें से कोई नहीं</label>
+</div>
+
+<div class="question">
+<strong>6. Compiler का कार्य क्या है?</strong>
+<label><input type="radio" name="q6" value="a"> चित्र बनाना</label>
+<label><input type="radio" name="q6" value="b"> पूरे Program को Translate करना</label>
+<label><input type="radio" name="q6" value="c"> आवाज सुनाना</label>
+<label><input type="radio" name="q6" value="d"> Print करना</label>
+</div>
+
+<div class="question">
+<strong>7. इनमें से कौन Application Software है?</strong>
+<label><input type="radio" name="q7" value="a"> Windows</label>
+<label><input type="radio" name="q7" value="b"> Linux</label>
+<label><input type="radio" name="q7" value="c"> MS Excel</label>
+<label><input type="radio" name="q7" value="d"> Device Driver</label>
+</div>
+
+<div class="question">
+<strong>8. Interpreter कैसे काम करता है?</strong>
+<label><input type="radio" name="q8" value="a"> एक-एक Statement करके</label>
+<label><input type="radio" name="q8" value="b"> केवल Print करता है</label>
+<label><input type="radio" name="q8" value="c"> केवल Data Store करता है</label>
+<label><input type="radio" name="q8" value="d"> कोई काम नहीं करता</label>
+</div>
+
+<div class="question">
+<strong>9. Computer के Hardware को नियंत्रित करने में कौन सहायता करता है?</strong>
+<label><input type="radio" name="q9" value="a"> Operating System</label>
+<label><input type="radio" name="q9" value="b"> Speaker</label>
+<label><input type="radio" name="q9" value="c"> Mouse Pad</label>
+<label><input type="radio" name="q9" value="d"> Printer Paper</label>
+</div>
+
+<div class="question">
+<strong>10. Program में Errors खोजने के लिए किस Tool का उपयोग होता है?</strong>
+<label><input type="radio" name="q10" value="a"> Scanner</label>
+<label><input type="radio" name="q10" value="b"> Debugger</label>
+<label><input type="radio" name="q10" value="c"> Speaker</label>
+<label><input type="radio" name="q10" value="d"> Monitor</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" class="submit-btn" style="background:#64748b;margin-left:6px" onclick="resetResult()">Reset</button>
+
+<div class="result" id="result"></div>
+</form>
+</section>
+
+<div class="navigation">
+<button id="prevBtn" onclick="changeGroup(-1)">← Previous</button>
+<button id="nextBtn" onclick="changeGroup(1)">Next →</button>
+</div>
+
+</main>
+</div>
+
+<footer>
+© NRT Study Zone | Learn • Practice • Grow
+</footer>
+
+<script>
+let currentGroup=0;
+const groups=document.querySelectorAll(".group");
+const navButtons=document.querySelectorAll(".nav-btn");
+
+function openGroup(index){
+ currentGroup=index;
+ groups.forEach((g,i)=>g.classList.toggle("active",i===index));
+ navButtons.forEach((b,i)=>b.classList.toggle("active",i===index));
+ document.getElementById("prevBtn").disabled=index===0;
+ document.getElementById("nextBtn").disabled=index===groups.length-1;
+ window.scrollTo({top:0,behavior:"smooth"});
+ document.getElementById("sidebar").classList.remove("show");
+}
+
+function changeGroup(direction){
+ let next=currentGroup+direction;
+ if(next>=0 && next<groups.length)openGroup(next);
+}
+
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("show");
+}
+
+function checkQuiz(){
+ const answers={
+ q1:"b",q2:"c",q3:"a",q4:"b",q5:"a",
+ q6:"b",q7:"c",q8:"a",q9:"a",q10:"b"
+ };
+ let score=0,attempted=0;
+
+ for(let q in answers){
+  let selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected){
+   attempted++;
+   if(selected.value===answers[q])score++;
+  }
+ }
+
+ let result=document.getElementById("result");
+ result.style.display="block";
+ result.innerHTML=
+ "<h3>🎉 आपका Result</h3>"+
+ "<p><b>कुल प्रश्न:</b> 10</p>"+
+ "<p><b>Attempt किए:</b> "+attempted+"</p>"+
+ "<p><b>सही उत्तर:</b> "+score+"</p>"+
+ "<p><b>गलत उत्तर:</b> "+(attempted-score)+"</p>"+
+ "<h2 style='color:#059669'>आपका Score: "+score+"/10</h2>"+
+ (score>=8?"बहुत अच्छा! आपकी तैयारी शानदार है।":
+ score>=5?"अच्छा प्रयास! Notes दोबारा पढ़ें।":
+ "अभी और अभ्यास करें। आप बेहतर कर सकते हैं।");
+}
+
+function resetResult(){
+ document.getElementById("result").style.display="none";
+}
+
+openGroup(0);
+</script>
+
+</body>
+</html>

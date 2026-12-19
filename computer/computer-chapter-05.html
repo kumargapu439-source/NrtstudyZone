@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 05 - MS Office | NRT Study Zone</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,"Noto Sans Devanagari",sans-serif;
+background:#f1f5f9;color:#263238;line-height:1.7
+}
+.topbar{
+background:linear-gradient(120deg,#172554,#2563eb,#06b6d4);
+color:white;padding:18px;text-align:center;
+position:sticky;top:0;z-index:100;
+box-shadow:0 3px 12px #0002
+}
+.topbar h1{font-size:23px}
+.topbar p{font-size:13px;color:#dbeafe}
+.menu-btn{
+display:none;background:white;color:#1d4ed8;
+border:0;padding:9px 15px;border-radius:8px;
+font-weight:bold;margin-top:10px
+}
+.layout{display:flex;min-height:calc(100vh - 90px)}
+.sidebar{
+width:260px;background:white;padding:18px 12px;
+border-right:1px solid #ddd;position:sticky;
+top:105px;height:calc(100vh - 105px);overflow-y:auto
+}
+.sidebar h3{color:#1d4ed8;padding:8px;font-size:17px}
+.group{margin:8px 0;border:1px solid #dbeafe;border-radius:10px;overflow:hidden}
+.group-title{padding:10px;background:#eff6ff;font-weight:bold;color:#1e40af}
+.nav-btn{
+width:100%;padding:10px;border:0;background:white;
+text-align:left;cursor:pointer;color:#334155;font-size:14px;
+border-top:1px solid #eee
+}
+.nav-btn:hover,.nav-btn.active{background:#dbeafe;color:#1d4ed8;font-weight:bold}
+.main{flex:1;padding:25px;max-width:1100px;margin:auto;width:100%}
+.topic{display:none;animation:fade .3s}
+.topic.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.topic h2{color:#1d4ed8;font-size:25px;margin-bottom:15px;border-bottom:3px solid #60a5fa;padding-bottom:8px}
+h3{color:#0f766e;margin:18px 0 8px}
+p{margin:8px 0}
+.card{background:white;padding:17px;border-radius:12px;margin:14px 0;box-shadow:0 3px 12px #0000000c;border-left:5px solid #3b82f6}
+.definition{background:#eff6ff;border-left-color:#2563eb}
+.example{background:#ecfdf5;border-left-color:#10b981}
+.important{background:#fff7ed;border-left-color:#f97316}
+.note{background:#f5f3ff;border-left-color:#8b5cf6}
+ul,ol{padding-left:24px;margin:8px 0}
+li{margin:5px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:white}
+th,td{border:1px solid #cbd5e1;padding:10px;text-align:left}
+th{background:#dbeafe;color:#1e40af}
+.navigation{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.navigation button,.quiz-btn{
+padding:11px 18px;border:0;border-radius:8px;
+color:white;background:#2563eb;cursor:pointer;font-weight:bold
+}
+.navigation button:disabled{background:#94a3b8}
+.quiz-question{background:white;padding:14px;margin:12px 0;border-radius:10px;border:1px solid #ddd}
+.quiz-question label{display:block;padding:5px;cursor:pointer}
+.result{margin-top:15px;font-weight:bold;color:#047857}
+.overlay{display:none}
+@media(max-width:750px){
+.menu-btn{display:inline-block}
+.layout{display:block}
+.sidebar{position:fixed;left:-280px;top:0;width:270px;height:100vh;z-index:200;transition:.3s;box-shadow:3px 0 15px #0002}
+.sidebar.show{left:0}
+.overlay.show{display:block;position:fixed;inset:0;background:#0007;z-index:150}
+.main{padding:16px}
+.topic h2{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+<h1>💻 NRT STUDY ZONE</h1>
+<p>Computer Science / Chapter 05</p>
+<button class="menu-btn" onclick="toggleMenu()">☰ Topics</button>
+</header>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+<h3>📁 Chapter 05 Topics</h3>
+
+<div class="group">
+<div class="group-title">📂 MS Office</div>
+<button class="nav-btn active" onclick="showTopic(0)">1. MS Word</button>
+<button class="nav-btn" onclick="showTopic(1)">2. MS Excel</button>
+<button class="nav-btn" onclick="showTopic(2)">3. MS PowerPoint</button>
+<button class="nav-btn" onclick="showTopic(3)">4. MS Access</button>
+<button class="nav-btn" onclick="showTopic(4)">5. Practical Exercises</button>
+</div>
+
+<div class="card note">
+<b>📘 Study Tip</b>
+<p>हर Topic को ध्यान से पढ़ें और अंत में Quiz हल करें।</p>
+</div>
+</aside>
+
+<main class="main">
+
+<!-- TOPIC 1 -->
+<section class="topic active">
+<h2>1. MS Word</h2>
+
+<div class="card definition">
+<h3>📖 MS Word क्या है?</h3>
+<p>MS Word एक Word Processing Software है, जिसका उपयोग Text Document बनाने, संपादित करने, Formatting करने और Print करने के लिए किया जाता है। इसे Microsoft ने विकसित किया है।</p>
+</div>
+
+<div class="card example">
+<h3>💡 उदाहरण</h3>
+<p>पत्र, आवेदन, रिज्यूमे, स्कूल प्रोजेक्ट और नोट्स बनाना।</p>
+</div>
+
+<h3>MS Word के मुख्य कार्य</h3>
+<ul>
+<li>Document बनाना और Save करना।</li>
+<li>Text लिखना और Edit करना।</li>
+<li>Text की Formatting करना।</li>
+<li>Table और Picture जोड़ना।</li>
+<li>Page Layout तैयार करना।</li>
+<li>Document को Print करना।</li>
+</ul>
+
+<h3>MS Word के मुख्य Features</h3>
+<table>
+<tr><th>Feature</th><th>कार्य</th></tr>
+<tr><td>Font</td><td>अक्षरों की Style और Size बदलना।</td></tr>
+<tr><td>Bold</td><td>Text को मोटा करना।</td></tr>
+<tr><td>Italic</td><td>Text को तिरछा करना।</td></tr>
+<tr><td>Underline</td><td>Text के नीचे लाइन लगाना।</td></tr>
+<tr><td>Alignment</td><td>Text को Left, Center, Right या Justify करना।</td></tr>
+<tr><td>Insert</td><td>Table, Picture और अन्य Elements जोड़ना।</td></tr>
+<tr><td>Spell Check</td><td>Spelling की गलतियाँ पहचानने में मदद।</td></tr>
+</table>
+
+<h3>MS Word की Shortcut Keys</h3>
+<table>
+<tr><th>Shortcut</th><th>कार्य</th></tr>
+<tr><td>Ctrl + N</td><td>New Document</td></tr>
+<tr><td>Ctrl + O</td><td>Open</td></tr>
+<tr><td>Ctrl + S</td><td>Save</td></tr>
+<tr><td>Ctrl + P</td><td>Print</td></tr>
+<tr><td>Ctrl + B</td><td>Bold</td></tr>
+<tr><td>Ctrl + I</td><td>Italic</td></tr>
+<tr><td>Ctrl + U</td><td>Underline</td></tr>
+<tr><td>Ctrl + Z</td><td>Undo</td></tr>
+<tr><td>Ctrl + Y</td><td>Redo</td></tr>
+</table>
+
+<div class="card important">
+<h3>⭐ महत्वपूर्ण बातें</h3>
+<ul>
+<li>MS Word एक Word Processing Software है।</li>
+<li>इसकी सामान्य File Extension .docx है।</li>
+<li>Ctrl + S का उपयोग Save के लिए होता है।</li>
+<li>Ctrl + P का उपयोग Print के लिए होता है।</li>
+</ul>
+</div>
+</section>
+
+<!-- TOPIC 2 -->
+<section class="topic">
+<h2>2. MS Excel</h2>
+
+<div class="card definition">
+<h3>📖 MS Excel क्या है?</h3>
+<p>MS Excel एक Spreadsheet Software है, जिसका उपयोग Data को Rows और Columns में व्यवस्थित करने, गणना करने, Table बनाने और Chart तैयार करने के लिए किया जाता है।</p>
+</div>
+
+<div class="card example">
+<h3>💡 उदाहरण</h3>
+<p>विद्यार्थियों के Marks, स्कूल की फीस, कर्मचारियों की Salary और खर्चों का हिसाब रखना।</p>
+</div>
+
+<h3>Excel के मुख्य भाग</h3>
+<table>
+<tr><th>भाग</th><th>अर्थ</th></tr>
+<tr><td>Workbook</td><td>Excel की पूरी File।</td></tr>
+<tr><td>Worksheet</td><td>Workbook के अंदर Sheet।</td></tr>
+<tr><td>Row</td><td>क्षैतिज पंक्ति, जिसे Number से पहचाना जाता है।</td></tr>
+<tr><td>Column</td><td>लंबवत स्तंभ, जिसे Letter से पहचाना जाता है।</td></tr>
+<tr><td>Cell</td><td>Row और Column के मिलने से बना बॉक्स।</td></tr>
+<tr><td>Formula Bar</td><td>Cell का Data या Formula दिखाता है।</td></tr>
+<tr><td>Active Cell</td><td>वर्तमान में चुना गया Cell।</td></tr>
+</table>
+
+<h3>Excel के महत्वपूर्ण Formulas</h3>
+<table>
+<tr><th>Formula</th><th>कार्य</th></tr>
+<tr><td>=SUM(A1:A5)</td><td>जोड़ निकालना।</td></tr>
+<tr><td>=AVERAGE(A1:A5)</td><td>औसत निकालना।</td></tr>
+<tr><td>=MAX(A1:A5)</td><td>सबसे बड़ा मान।</td></tr>
+<tr><td>=MIN(A1:A5)</td><td>सबसे छोटा मान।</td></tr>
+<tr><td>=COUNT(A1:A5)</td><td>संख्यात्मक Cells गिनना।</td></tr>
+<tr><td>=COUNTA(A1:A5)</td><td>खाली न होने वाले Cells गिनना।</td></tr>
+</table>
+
+<h3>Excel में Formula के उदाहरण</h3>
+<div class="card example">
+<p>मान लीजिए A1 से A5 तक Marks लिखे हैं।</p>
+<p><b>Total:</b> =SUM(A1:A5)</p>
+<p><b>Average:</b> =AVERAGE(A1:A5)</p>
+<p><b>Highest Marks:</b> =MAX(A1:A5)</p>
+</div>
+
+<h3>Excel की Shortcut Keys</h3>
+<table>
+<tr><th>Shortcut</th><th>कार्य</th></tr>
+<tr><td>Ctrl + N</td><td>नई Workbook</td></tr>
+<tr><td>Ctrl + S</td><td>Save</td></tr>
+<tr><td>F2</td><td>Active Cell Edit</td></tr>
+<tr><td>Alt + =</td><td>AutoSum</td></tr>
+<tr><td>Ctrl + 1</td><td>Format Cells</td></tr>
+<tr><td>Ctrl + C</td><td>Copy</td></tr>
+<tr><td>Ctrl + V</td><td>Paste</td></tr>
+</table>
+
+<div class="card important">
+<h3>⭐ महत्वपूर्ण बातें</h3>
+<ul>
+<li>MS Excel एक Spreadsheet Software है।</li>
+<li>Excel की सामान्य File Extension .xlsx है।</li>
+<li>Row को Number से पहचाना जाता है।</li>
+<li>Column को Letter से पहचाना जाता है।</li>
+<li>Formula सामान्यतः = चिन्ह से शुरू होता है।</li>
+</ul>
+</div>
+</section>
+
+<!-- TOPIC 3 -->
+<section class="topic">
+<h2>3. MS PowerPoint</h2>
+
+<div class="card definition">
+<h3>📖 MS PowerPoint क्या है?</h3>
+<p>MS PowerPoint एक Presentation Software है, जिसका उपयोग Slides के माध्यम से जानकारी प्रस्तुत करने के लिए किया जाता है।</p>
+</div>
+
+<div class="card example">
+<h3>💡 उदाहरण</h3>
+<p>स्कूल में किसी विषय पर Presentation देना, Business Meeting और Project Presentation बनाना।</p>
+</div>
+
+<h3>PowerPoint के मुख्य भाग</h3>
+<table>
+<tr><th>भाग</th><th>कार्य</th></tr>
+<tr><td>Slide</td><td>Presentation का एक पृष्ठ।</td></tr>
+<tr><td>Slide Layout</td><td>Slide में Content की व्यवस्था।</td></tr>
+<tr><td>Theme</td><td>Presentation का Design।</td></tr>
+<tr><td>Animation</td><td>Slide के अंदर Objects पर प्रभाव।</td></tr>
+<tr><td>Transition</td><td>एक Slide से दूसरी Slide पर जाने का प्रभाव।</td></tr>
+<tr><td>Slide Show</td><td>Presentation को पूरी स्क्रीन पर दिखाना।</td></tr>
+<tr><td>Notes</td><td>Presenter के लिए अतिरिक्त जानकारी।</td></tr>
+</table>
+
+<h3>PowerPoint की मुख्य विशेषताएँ</h3>
+<ul>
+<li>Text और Images जोड़ना।</li>
+<li>Audio और Video जोड़ना।</li>
+<li>Charts और Tables बनाना।</li>
+<li>Animation और Transition लगाना।</li>
+<li>Presentation को आकर्षक बनाना।</li>
+</ul>
+
+<h3>PowerPoint Shortcut Keys</h3>
+<table>
+<tr><th>Shortcut</th><th>कार्य</th></tr>
+<tr><td>Ctrl + M</td><td>New Slide</td></tr>
+<tr><td>Ctrl + N</td><td>New Presentation</td></tr>
+<tr><td>Ctrl + S</td><td>Save</td></tr>
+<tr><td>F5</td><td>Slide Show शुरू करना।</td></tr>
+<tr><td>Shift + F5</td><td>Current Slide से Show।</td></tr>
+<tr><td>Esc</td><td>Slide Show बंद करना।</td></tr>
+</table>
+
+<div class="card important">
+<h3>⭐ महत्वपूर्ण बातें</h3>
+<ul>
+<li>PowerPoint एक Presentation Software है।</li>
+<li>इसकी सामान्य File Extension .pptx है।</li>
+<li>F5 से Slide Show शुरू होता है।</li>
+<li>Ctrl + M से नई Slide बनती है।</li>
+</ul>
+</div>
+</section>
+
+<!-- TOPIC 4 -->
+<section class="topic">
+<h2>4. MS Access</h2>
+
+<div class="card definition">
+<h3>📖 MS Access क्या है?</h3>
+<p>MS Access एक Database Management System (DBMS) है, जिसका उपयोग Data को संग्रहित, व्यवस्थित और प्रबंधित करने के लिए किया जाता है। इसे Microsoft ने विकसित किया है।</p>
+</div>
+
+<div class="card example">
+<h3>💡 उदाहरण</h3>
+<p>स्कूल के विद्यार्थियों का नाम, रोल नंबर, पता और Marks का रिकॉर्ड रखना।</p>
+</div>
+
+<h3>Database क्या है?</h3>
+<p>Database संबंधित Data का व्यवस्थित संग्रह होता है, जिससे जानकारी को आसानी से खोजा और प्रबंधित किया जा सकता है।</p>
+
+<h3>MS Access के मुख्य Objects</h3>
+<table>
+<tr><th>Object</th><th>कार्य</th></tr>
+<tr><td>Table</td><td>Data को Rows और Columns में रखना।</td></tr>
+<tr><td>Query</td><td>आवश्यक Data खोजना और प्राप्त करना।</td></tr>
+<tr><td>Form</td><td>Data Entry के लिए Interface देना।</td></tr>
+<tr><td>Report</td><td>Data को व्यवस्थित रूप में दिखाना और Print करना।</td></tr>
+</table>
+
+<h3>Database के महत्वपूर्ण शब्द</h3>
+<ul>
+<li><b>Field:</b> Table का Column।</li>
+<li><b>Record:</b> Table की एक पूरी Row।</li>
+<li><b>Primary Key:</b> ऐसा Field जो प्रत्येक Record की पहचान अलग-अलग करता है।</li>
+<li><b>Data Type:</b> Field में रखे जाने वाले Data का प्रकार।</li>
+</ul>
+
+<h3>MS Access के लाभ</h3>
+<ul>
+<li>बड़ी मात्रा में Data व्यवस्थित करना।</li>
+<li>Data को खोजने और Filter करने में सहायता।</li>
+<li>Forms द्वारा आसान Data Entry।</li>
+<li>Reports तैयार करना।</li>
+</ul>
+
+<div class="card important">
+<h3>⭐ महत्वपूर्ण बातें</h3>
+<ul>
+<li>MS Access एक DBMS है।</li>
+<li>Table में Rows और Columns होते हैं।</li>
+<li>Record एक Row को कहते हैं।</li>
+<li>Field एक Column को कहते हैं।</li>
+<li>Primary Key Record की अलग पहचान करती है।</li>
+</ul>
+</div>
+</section>
+
+<!-- TOPIC 5 -->
+<section class="topic">
+<h2>5. Practical Exercises</h2>
+
+<div class="card note">
+<h3>🎯 Practical का उद्देश्य</h3>
+<p>इस भाग में MS Word, Excel, PowerPoint और Access के सामान्य कार्यों का अभ्यास करेंगे।</p>
+</div>
+
+<h3>Practical 1: MS Word में Document बनाना</h3>
+<ol>
+<li>MS Word खोलें।</li>
+<li>Blank Document चुनें।</li>
+<li>अपना नाम और स्कूल का नाम लिखें।</li>
+<li>Heading को Bold करें।</li>
+<li>Font Size और Colour बदलें।</li>
+<li>Ctrl + S से Document Save करें।</li>
+</ol>
+
+<div class="card example">
+<b>अभ्यास:</b>
+<p>अपने स्कूल के लिए एक आवेदन पत्र तैयार करें।</p>
+</div>
+
+<h3>Practical 2: MS Excel में Marksheet बनाना</h3>
+<ol>
+<li>MS Excel खोलें।</li>
+<li>Name और Subject के Columns बनाएँ।</li>
+<li>विद्यार्थियों के Marks दर्ज करें।</li>
+<li>Total के लिए SUM Formula लगाएँ।</li>
+<li>Average के लिए AVERAGE Formula लगाएँ।</li>
+<li>Workbook Save करें।</li>
+</ol>
+
+<div class="card example">
+<b>उदाहरण:</b>
+<table>
+<tr><th>Subject</th><th>Marks</th></tr>
+<tr><td>Hindi</td><td>80</td></tr>
+<tr><td>English</td><td>75</td></tr>
+<tr><td>Math</td><td>90</td></tr>
+<tr><td>Total</td><td>245</td></tr>
+</table>
+<p>Formula: =SUM(B2:B4)</p>
+</div>
+
+<h3>Practical 3: PowerPoint Presentation बनाना</h3>
+<ol>
+<li>MS PowerPoint खोलें।</li>
+<li>New Presentation बनाएँ।</li>
+<li>पहली Slide पर अपना Topic लिखें।</li>
+<li>नई Slide जोड़ें।</li>
+<li>Text और Pictures जोड़ें।</li>
+<li>Theme और Transition लगाएँ।</li>
+<li>F5 दबाकर Presentation देखें।</li>
+</ol>
+
+<div class="card example">
+<b>अभ्यास:</b>
+<p>Computer के उपयोग पर 5 Slides की Presentation बनाएँ।</p>
+</div>
+
+<h3>Practical 4: MS Access में Database बनाना</h3>
+<ol>
+<li>MS Access खोलें।</li>
+<li>Blank Database बनाएँ।</li>
+<li>Student नाम की Table बनाएँ।</li>
+<li>Roll No, Name और Class Fields जोड़ें।</li>
+<li>कुछ विद्यार्थियों का Data दर्ज करें।</li>
+<li>Database Save करें।</li>
+</ol>
+
+<h3>Practical 5: स्वयं अभ्यास करें</h3>
+<ul>
+<li>MS Word में एक Resume बनाएँ।</li>
+<li>Excel में मासिक खर्चों की Sheet बनाएँ।</li>
+<li>PowerPoint में 5 Slides बनाएँ।</li>
+<li>Access में Student Database बनाएँ।</li>
+</ul>
+
+<div class="card important">
+<h3>⭐ Chapter Revision</h3>
+<ul>
+<li>MS Word – Document बनाने के लिए।</li>
+<li>MS Excel – Calculation और Spreadsheet के लिए।</li>
+<li>MS PowerPoint – Presentation बनाने के लिए।</li>
+<li>MS Access – Database Management के लिए।</li>
+</ul>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section class="topic">
+<h2>📝 Chapter 05 – Practice Quiz</h2>
+<p>सभी प्रश्नों को हल करें और Submit करके अपना Score देखें।</p>
+<div id="quiz"></div>
+<button class="quiz-btn" onclick="checkQuiz()">Submit Quiz</button>
+<button class="quiz-btn" style="background:#64748b" onclick="resetQuiz()">Reset</button>
+<div class="result" id="result"></div>
+</section>
+
+<div class="navigation">
+<button id="prev" onclick="changeTopic(-1)">← Previous</button>
+<button id="next" onclick="changeTopic(1)">Next →</button>
+</div>
+
+</main>
+</div>
+
+<script>
+let current=0;
+const topics=document.querySelectorAll(".topic");
+const navButtons=document.querySelectorAll(".nav-btn");
+
+function showTopic(index){
+current=index;
+topics.forEach((t,i)=>t.classList.toggle("active",i===index));
+navButtons.forEach((b,i)=>b.classList.toggle("active",i===index));
+document.getElementById("prev").disabled=index===0;
+document.getElementById("next").disabled=index===topics.length-1;
+document.getElementById("sidebar").classList.remove("show");
+document.getElementById("overlay").classList.remove("show");
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function changeTopic(step){
+let next=current+step;
+if(next>=0 && next<topics.length)showTopic(next);
+}
+
+function toggleMenu(){
+document.getElementById("sidebar").classList.toggle("show");
+document.getElementById("overlay").classList.toggle("show");
+}
+
+const questions=[
+{q:"MS Word किस प्रकार का Software है?",o:["Spreadsheet","Word Processing","Database","Presentation"],a:1},
+{q:"MS Word की सामान्य File Extension क्या है?",o:[".xlsx",".pptx",".docx",".accdb"],a:2},
+{q:"Document Save करने की Shortcut Key क्या है?",o:["Ctrl + P","Ctrl + S","Ctrl + X","Ctrl + O"],a:1},
+{q:"MS Excel किस प्रकार का Software है?",o:["Spreadsheet","Word Processing","Presentation","Database"],a:0},
+{q:"Excel में Formula किस चिन्ह से शुरू होता है?",o:["+","-","=","#"],a:2},
+{q:"SUM Formula का उपयोग किसके लिए होता है?",o:["औसत","जोड़","सबसे छोटा मान","गिनती"],a:1},
+{q:"Excel में Row को किससे पहचाना जाता है?",o:["Letter","Number","Symbol","Colour"],a:1},
+{q:"MS PowerPoint का उपयोग किसके लिए होता है?",o:["Database","Presentation","Calculation","Programming"],a:1},
+{q:"PowerPoint में नई Slide की Shortcut Key क्या है?",o:["Ctrl + M","Ctrl + B","Ctrl + P","Ctrl + U"],a:0},
+{q:"PowerPoint Slide Show शुरू करने के लिए कौन-सी Key है?",o:["F1","F2","F5","F12"],a:2},
+{q:"MS Access किस प्रकार का Software है?",o:["DBMS","Browser","Paint","Antivirus"],a:0},
+{q:"Database Table की Row को क्या कहते हैं?",o:["Field","Record","Column","Query"],a:1},
+{q:"Table के Column को क्या कहते हैं?",o:["Record","Field","Form","Report"],a:1},
+{q:"MS Access में Data Entry के लिए किसका उपयोग किया जाता है?",o:["Form","Animation","Slide","Font"],a:0},
+{q:"Excel की सामान्य File Extension क्या है?",o:[".docx",".pptx",".xlsx",".jpg"],a:2}
+];
+
+function loadQuiz(){
+const box=document.getElementById("quiz");
+box.innerHTML=questions.map((q,i)=>`
+<div class="quiz-question">
+<b>${i+1}. ${q.q}</b>
+${q.o.map((option,j)=>`
+<label><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${option}</label>
+`).join("")}
+</div>`).join("");
+}
+
+function checkQuiz(){
+let score=0,answered=0;
+questions.forEach((q,i)=>{
+let selected=document.querySelector('input[name="q'+i+'"]:checked');
+if(selected){
+answered++;
+if(Number(selected.value)===q.a)score++;
+}
+});
+document.getElementById("result").innerHTML=
+"आपका Score: "+score+" / "+questions.length+
+"<br>Attempted: "+answered+" / "+questions.length+
+(answered===questions.length?(score>=10?"<br>बहुत अच्छा! 🎉":"<br>अच्छी कोशिश! फिर से अभ्यास करें।"):"<br>बाकी प्रश्न भी हल करें।");
+}
+
+function resetQuiz(){
+document.querySelectorAll('#quiz input').forEach(input=>input.checked=false);
+document.getElementById("result").innerHTML="";
+}
+
+loadQuiz();
+showTopic(0);
+</script>
+
+</body>
+</html>

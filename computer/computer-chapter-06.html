@@ -1,0 +1,1140 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 06 - Internet and Networking | NRT Study Zone</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f1f5f9;
+    color:#1e293b;
+}
+
+header{
+    background:linear-gradient(135deg,#075985,#2563eb,#7c3aed);
+    color:white;
+    padding:22px 15px;
+    text-align:center;
+}
+
+header h1{
+    font-size:25px;
+    margin-bottom:7px;
+}
+
+header p{
+    font-size:14px;
+    opacity:.95;
+}
+
+.menu-btn{
+    display:none;
+    background:#1d4ed8;
+    color:white;
+    border:0;
+    padding:11px 16px;
+    margin:12px;
+    border-radius:8px;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.container{
+    display:flex;
+    min-height:calc(100vh - 100px);
+}
+
+.sidebar{
+    width:260px;
+    background:#0f172a;
+    color:white;
+    padding:18px 12px;
+    flex-shrink:0;
+}
+
+.sidebar h3{
+    text-align:center;
+    color:#93c5fd;
+    margin-bottom:18px;
+    padding-bottom:12px;
+    border-bottom:1px solid #334155;
+}
+
+.topic-btn{
+    display:block;
+    width:100%;
+    background:transparent;
+    border:0;
+    color:#e2e8f0;
+    text-align:left;
+    padding:13px 12px;
+    margin:5px 0;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.topic-btn:hover,
+.topic-btn.active{
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+    color:white;
+}
+
+.content{
+    flex:1;
+    padding:25px;
+    min-width:0;
+}
+
+.topic-section{
+    display:none;
+    max-width:1000px;
+    margin:auto;
+}
+
+.topic-section.active{
+    display:block;
+}
+
+.page-title{
+    color:#1d4ed8;
+    font-size:25px;
+    margin-bottom:18px;
+    padding-bottom:12px;
+    border-bottom:3px solid #bfdbfe;
+}
+
+.intro{
+    background:#dbeafe;
+    border-left:5px solid #2563eb;
+    padding:15px;
+    border-radius:9px;
+    margin-bottom:18px;
+    line-height:1.8;
+}
+
+.note-box{
+    background:white;
+    border-radius:10px;
+    padding:17px;
+    margin:15px 0;
+    box-shadow:0 3px 12px rgba(0,0,0,.06);
+    line-height:1.8;
+}
+
+.note-box h3{
+    color:#0369a1;
+    margin-bottom:10px;
+    font-size:19px;
+}
+
+.note-box h4{
+    color:#7c3aed;
+    margin:12px 0 6px;
+}
+
+ul,ol{
+    padding-left:23px;
+    line-height:1.9;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:12px 0;
+    background:white;
+}
+
+th,td{
+    border:1px solid #cbd5e1;
+    padding:10px;
+    text-align:left;
+    line-height:1.6;
+}
+
+th{
+    background:#dbeafe;
+    color:#1e40af;
+}
+
+.example{
+    background:#fef3c7;
+    border-left:4px solid #f59e0b;
+    padding:12px;
+    border-radius:7px;
+    margin:10px 0;
+    line-height:1.7;
+}
+
+.important{
+    background:#dcfce7;
+    border-left:4px solid #16a34a;
+    padding:13px;
+    border-radius:8px;
+    margin:12px 0;
+    line-height:1.8;
+}
+
+.definition{
+    background:#f3e8ff;
+    border-left:4px solid #9333ea;
+    padding:13px;
+    border-radius:8px;
+    margin:10px 0;
+    line-height:1.8;
+}
+
+.quiz-question{
+    background:white;
+    padding:15px;
+    margin:13px 0;
+    border-radius:9px;
+    box-shadow:0 2px 8px rgba(0,0,0,.06);
+    line-height:1.8;
+}
+
+.quiz-question label{
+    display:block;
+    margin:6px 0;
+    cursor:pointer;
+}
+
+.quiz-question input{
+    margin-right:7px;
+}
+
+.submit-btn{
+    background:#16a34a;
+    color:white;
+    border:0;
+    padding:13px 25px;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:12px;
+}
+
+.result{
+    margin-top:15px;
+    padding:15px;
+    border-radius:8px;
+    background:#dbeafe;
+    font-weight:bold;
+    display:none;
+}
+
+.navigation{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin:30px auto 10px;
+    max-width:1000px;
+}
+
+.navigation a{
+    text-decoration:none;
+    background:#2563eb;
+    color:white;
+    padding:12px 18px;
+    border-radius:8px;
+    font-weight:bold;
+    text-align:center;
+}
+
+.navigation a:hover{
+    background:#1e40af;
+}
+
+@media(max-width:768px){
+    .menu-btn{
+        display:block;
+    }
+
+    .container{
+        display:block;
+    }
+
+    .sidebar{
+        display:none;
+        width:100%;
+    }
+
+    .sidebar.show{
+        display:block;
+    }
+
+    .content{
+        padding:15px;
+    }
+
+    header h1{
+        font-size:21px;
+    }
+
+    .page-title{
+        font-size:21px;
+    }
+
+    th,td{
+        padding:7px;
+        font-size:13px;
+    }
+
+    .navigation a{
+        font-size:13px;
+        padding:11px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📘 Chapter 06: Internet and Networking</h1>
+    <p>NRT Study Zone | Computer Science Notes</p>
+</header>
+
+<button class="menu-btn" onclick="toggleMenu()">☰ Topics खोलें</button>
+
+<div class="container">
+
+<!-- LEFT SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+    <h3>📂 Chapter Topics</h3>
+
+    <button class="topic-btn active" onclick="showTopic(0,this)">1. Internet Introduction</button>
+    <button class="topic-btn" onclick="showTopic(1,this)">2. Web Browser and Search Engine</button>
+    <button class="topic-btn" onclick="showTopic(2,this)">3. Email</button>
+    <button class="topic-btn" onclick="showTopic(3,this)">4. LAN, MAN and WAN</button>
+    <button class="topic-btn" onclick="showTopic(4,this)">5. IP Address</button>
+    <button class="topic-btn" onclick="showTopic(5,this)">6. Network Devices</button>
+    <button class="topic-btn" onclick="showTopic(6,this)">📝 MCQ Test</button>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="content">
+
+<!-- TOPIC 1 -->
+<section class="topic-section active">
+
+<h2 class="page-title">1. Internet Introduction</h2>
+
+<div class="intro">
+    इस अध्याय में हम इंटरनेट के बारे में जानेंगे। आज इंटरनेट का उपयोग पढ़ाई, संचार, मनोरंजन, ऑनलाइन खरीदारी और जानकारी प्राप्त करने के लिए किया जाता है।
+</div>
+
+<div class="note-box">
+    <h3>1. इंटरनेट क्या है?</h3>
+    <div class="definition">
+        **परिभाषा:** इंटरनेट दुनिया भर के कंप्यूटरों और अन्य डिजिटल उपकरणों को आपस में जोड़ने वाला एक विशाल नेटवर्क है। इसे Network of Networks भी कहा जाता है।
+    </div>
+    <p>इंटरनेट के माध्यम से हम एक स्थान से दूसरे स्थान पर जानकारी भेज और प्राप्त कर सकते हैं।</p>
+    <div class="example">
+        **उदाहरण:** Google पर जानकारी खोजना, YouTube पर वीडियो देखना और ईमेल भेजना इंटरनेट के उपयोग हैं।
+    </div>
+</div>
+
+<div class="note-box">
+    <h3>2. इंटरनेट का इतिहास</h3>
+    <ul>
+        <li>इंटरनेट की शुरुआत ARPANET नामक नेटवर्क से हुई थी।</li>
+        <li>ARPANET की शुरुआत 1969 में हुई थी।</li>
+        <li>TCP/IP प्रोटोकॉल को 1983 में ARPANET ने अपनाया।</li>
+        <li>World Wide Web (WWW) का आविष्कार Tim Berners-Lee ने किया।</li>
+        <li>WWW का प्रस्ताव 1989 में दिया गया था।</li>
+    </ul>
+</div>
+
+<div class="note-box">
+    <h3>3. इंटरनेट की मुख्य विशेषताएँ</h3>
+    <ol>
+        <li>तेजी से जानकारी प्राप्त करना।</li>
+        <li>दुनिया भर में संचार करना।</li>
+        <li>ऑनलाइन शिक्षा प्राप्त करना।</li>
+        <li>ऑनलाइन बैंकिंग और भुगतान करना।</li>
+        <li>फाइल और जानकारी साझा करना।</li>
+        <li>ऑनलाइन मनोरंजन करना।</li>
+    </ol>
+</div>
+
+<div class="note-box">
+    <h3>4. इंटरनेट के उपयोग</h3>
+    <table>
+        <tr><th>क्षेत्र</th><th>उपयोग</th></tr>
+        <tr><td>शिक्षा</td><td>ऑनलाइन पढ़ाई और डिजिटल पुस्तकें</td></tr>
+        <tr><td>व्यापार</td><td>ऑनलाइन खरीदारी और बिक्री</td></tr>
+        <tr><td>बैंकिंग</td><td>ऑनलाइन पैसे भेजना और भुगतान</td></tr>
+        <tr><td>संचार</td><td>ईमेल, चैट और वीडियो कॉल</td></tr>
+        <tr><td>मनोरंजन</td><td>फिल्म, संगीत और गेम</td></tr>
+    </table>
+</div>
+
+<div class="note-box">
+    <h3>5. इंटरनेट के लाभ और हानियाँ</h3>
+    <h4>लाभ</h4>
+    <ul>
+        <li>जानकारी आसानी से उपलब्ध होती है।</li>
+        <li>दूर बैठे लोगों से संपर्क किया जा सकता है।</li>
+        <li>समय और मेहनत की बचत होती है।</li>
+        <li>ऑनलाइन शिक्षा और सेवाएँ मिलती हैं।</li>
+    </ul>
+    <h4>हानियाँ</h4>
+    <ul>
+        <li>गलत जानकारी फैल सकती है।</li>
+        <li>ऑनलाइन धोखाधड़ी का खतरा रहता है।</li>
+        <li>निजी जानकारी चोरी हो सकती है।</li>
+        <li>अत्यधिक उपयोग से समय बर्बाद हो सकता है।</li>
+    </ul>
+</div>
+
+<div class="important">
+    **याद रखें:** इंटरनेट एक वैश्विक नेटवर्क है। इंटरनेट और WWW एक ही चीज नहीं हैं। WWW इंटरनेट पर उपलब्ध वेब पेजों और वेबसाइटों की सेवा है।
+</div>
+
+</section>
+
+<!-- TOPIC 2 -->
+<section class="topic-section">
+
+<h2 class="page-title">2. Web Browser and Search Engine</h2>
+
+<div class="intro">
+    इंटरनेट पर वेबसाइट खोलने और जानकारी खोजने के लिए Web Browser तथा Search Engine का उपयोग किया जाता है।
+</div>
+
+<div class="note-box">
+    <h3>1. Web Browser क्या है?</h3>
+    <div class="definition">
+        **परिभाषा:** Web Browser एक सॉफ्टवेयर है जिसकी सहायता से हम इंटरनेट पर वेबसाइट और वेब पेज खोल तथा देख सकते हैं।
+    </div>
+    <div class="example">
+        **उदाहरण:** Google Chrome, Mozilla Firefox, Microsoft Edge, Safari और Opera।
+    </div>
+</div>
+
+<div class="note-box">
+    <h3>2. प्रमुख Web Browser</h3>
+    <table>
+        <tr><th>Browser</th><th>निर्माता / कंपनी</th></tr>
+        <tr><td>Google Chrome</td><td>Google</td></tr>
+        <tr><td>Mozilla Firefox</td><td>Mozilla</td></tr>
+        <tr><td>Microsoft Edge</td><td>Microsoft</td></tr>
+        <tr><td>Safari</td><td>Apple</td></tr>
+        <tr><td>Opera</td><td>Opera Software</td></tr>
+    </table>
+</div>
+
+<div class="note-box">
+    <h3>3. Search Engine क्या है?</h3>
+    <div class="definition">
+        **परिभाषा:** Search Engine एक ऑनलाइन सेवा है जो इंटरनेट पर उपलब्ध जानकारी, वेबसाइटों, चित्रों और वीडियो को खोजने में सहायता करती है।
+    </div>
+    <div class="example">
+        **उदाहरण:** Google, Bing, Yahoo, DuckDuckGo और Baidu।
+    </div>
+</div>
+
+<div class="note-box">
+    <h3>4. प्रमुख Search Engine</h3>
+    <table>
+        <tr><th>Search Engine</th><th>कंपनी / संगठन</th></tr>
+        <tr><td>Google</td><td>Google</td></tr>
+        <tr><td>Bing</td><td>Microsoft</td></tr>
+        <tr><td>Yahoo</td><td>Yahoo</td></tr>
+        <tr><td>DuckDuckGo</td><td>DuckDuckGo</td></tr>
+        <tr><td>Baidu</td><td>Baidu</td></tr>
+    </table>
+</div>
+
+<div class="note-box">
+    <h3>5. Browser और Search Engine में अंतर</h3>
+    <table>
+        <tr><th>Web Browser</th><th>Search Engine</th></tr>
+        <tr><td>वेबसाइट खोलने वाला सॉफ्टवेयर है।</td><td>जानकारी खोजने वाली ऑनलाइन सेवा है।</td></tr>
+        <tr><td>यह डिवाइस में इंस्टॉल होता है।</td><td>इसे सामान्यतः Browser के माध्यम से उपयोग करते हैं।</td></tr>
+        <tr><td>उदाहरण: Chrome</td><td>उदाहरण: Google Search</td></tr>
+    </table>
+</div>
+
+<div class="note-box">
+    <h3>6. URL क्या है?</h3>
+    <div class="definition">
+        **URL (Uniform Resource Locator):** इंटरनेट पर किसी वेब पेज या संसाधन का पता URL कहलाता है।
+    </div>
+    <div class="example">
+        उदाहरण: https://www.google.com
+    </div>
+    <h4>URL के मुख्य भाग</h4>
+    <ul>
+        <li>Protocol – जैसे HTTPS</li>
+        <li>Domain Name – जैसे google.com</li>
+        <li>Path – वेबसाइट के किसी विशेष पेज का रास्ता</li>
+    </ul>
+</div>
+
+<div class="note-box">
+    <h3>7. Website और Webpage</h3>
+    <ul>
+        <li><b>Website:</b> आपस में जुड़े कई वेब पेजों का समूह।</li>
+        <li><b>Webpage:</b> वेबसाइट का एक अलग पेज।</li>
+        <li><b>Homepage:</b> वेबसाइट का मुख्य या शुरुआती पेज।</li>
+    </ul>
+</div>
+
+<div class="important">
+    **याद रखें:** Chrome एक Web Browser है, जबकि Google Search एक Search Engine है।
+</div>
+
+</section>
+
+<!-- TOPIC 3 -->
+<section class="topic-section">
+
+<h2 class="page-title">3. Email (Electronic Mail)</h2>
+
+<div class="intro">
+    Email का उपयोग इंटरनेट के माध्यम से संदेश और फाइल भेजने तथा प्राप्त करने के लिए किया जाता है।
+</div>
+
+<div class="note-box">
+    <h3>1. Email क्या है?</h3>
+    <div class="definition">
+        **Email (Electronic Mail):** इंटरनेट के माध्यम से इलेक्ट्रॉनिक रूप में संदेश भेजने और प्राप्त करने की प्रक्रिया को Email कहते हैं।
+    </div>
+    <div class="example">
+        उदाहरण: किसी शिक्षक को पढ़ाई से संबंधित संदेश भेजना।
+    </div>
+</div>
+
+<div class="note-box">
+    <h3>2. Email Address क्या है?</h3>
+    <p>Email Address किसी व्यक्ति के ईमेल खाते की पहचान होता है।</p>
+    <div class="example">
+        उदाहरण: student123@gmail.com
+    </div>
+    <h4>Email Address के भाग</h4>
+    <ul>
+        <li>Username – student123</li>
+        <li>@ – At the rate का चिन्ह</li>
+        <li>Domain – gmail.com</li>
+    </ul>
+</div>
+
+<div class="note-box">
+    <h3>3. Email के मुख्य भाग</h3>
+    <table>
+        <tr><th>भाग</th><th>कार्य</th></tr>
+        <tr><td>To</td><td>मुख्य प्राप्तकर्ता का ईमेल पता</td></tr>
+        <tr><td>CC</td><td>अन्य लोगों को दिखाई देने वाली कॉपी भेजना</td></tr>
+        <tr><td>BCC</td><td>अन्य प्राप्तकर्ताओं के पते छिपाकर कॉपी भेजना</td></tr>
+        <tr><td>Subject</td><td>ईमेल का विषय</td></tr>
+        <tr><td>Body</td><td>ईमेल का मुख्य संदेश</td></tr>
+        <tr><td>Attachment</td><td>फाइल या दस्तावेज जोड़ना</td></tr>
+    </table>
+</div>
+
+<div class="note-box">
+    <h3>4. Email के प्रकार / सेवाएँ</h3>
+    <ul>
+        <li>Gmail</li>
+        <li>Outlook Mail</li>
+        <li>Yahoo Mail</li>
+        <li>Proton Mail</li>
+    </ul>
+</div>
+
+<div class="note-box">
+    <h3>5. Email भेजने की प्रक्रिया</h3>
+    <ol>
+        <li>अपना Email Account खोलें।</li>
+        <li>Compose या New Message पर क्लिक करें।</li>
+        <li>To में प्राप्तकर्ता का Email Address लिखें।</li>
+        <li>Subject में विषय लिखें।</li>
+        <li>Body में अपना संदेश लिखें।</li>
+        <li>जरूरत हो तो Attachment जोड़ें।</li>
+        <li>Send बटन पर क्लिक करें।</li>
+    </ol>
+</div>
+
+<div class="note-box">
+    <h3>6. Email के लाभ</h3>
+    <ul>
+        <li>तेजी से संदेश भेजना।</li>
+        <li>दुनिया में कहीं भी ईमेल भेजना।</li>
+        <li>दस्तावेज और फोटो भेजना।</li>
+        <li>एक साथ कई लोगों को संदेश भेजना।</li>
+        <li>ईमेल का रिकॉर्ड सुरक्षित रखना।</li>
+    </ul>
+</div>
+
+<div class="note-box">
+    <h3>7. Email का सुरक्षित उपयोग</h3>
+    <ul>
+        <li>अपना Password किसी से साझा न करें।</li>
+        <li>अज्ञात लिंक पर क्लिक न करें।</li>
+        <li>संदिग्ध Attachment न खोलें।</li>
+        <li>भेजने से पहले Email Address जाँचें।</li>
+        <li>मजबूत Password और उपलब्ध होने पर 2-Step Verification का उपयोग करें।</li>
+    </ul>
+</div>
+
+<div class="important">
+    **याद रखें:** Email का पूरा नाम Electronic Mail है। CC का अर्थ Carbon Copy और BCC का अर्थ Blind Carbon Copy है।
+</div>
+
+</section>
+
+<!-- TOPIC 4 -->
+<section class="topic-section">
+
+<h2 class="page-title">4. LAN, MAN and WAN</h2>
+
+<div class="intro">
+    Network का अर्थ है दो या दो से अधिक कंप्यूटरों या उपकरणों को आपस में जोड़ना, ताकि वे जानकारी और संसाधन साझा कर सकें।
+</div>
+
+<div class="note-box">
+    <h3>1. Computer Network क्या है?</h3>
+    <div class="definition">
+        **परिभाषा:** दो या दो से अधिक कंप्यूटरों तथा डिजिटल उपकरणों का ऐसा समूह जो आपस में जुड़कर डेटा और संसाधन साझा करता है, Computer Network कहलाता है।
+    </div>
+    <div class="example">
+        उदाहरण: स्कूल की कंप्यूटर लैब में जुड़े हुए कंप्यूटर।
+    </div>
+</div>
+
+<div class="note-box">
+    <h3>2. LAN क्या है?</h3>
+    <div class="definition">
+        **LAN (Local Area Network):** ऐसा नेटवर्क जो छोटे भौगोलिक क्षेत्र जैसे घर, स्कूल, ऑफिस या कंप्यूटर लैब में काम करता है।
+    </div>
+    <h4>विशेषताएँ</h4>
+    <ul>
+        <li>छोटे क्षेत्र में उपयोग होता है।</li>
+        <li>आमतौर पर तेज डेटा ट्रांसफर करता है।</li>
+        <li>फाइल और प्रिंटर साझा किए जा सकते हैं।</li>
+    </ul>
+    <div class="example">उदाहरण: स्कूल की कंप्यूटर लैब का नेटवर्क।</div>
+</div>
+
+<div class="note-box">
+    <h3>3. MAN क्या है?</h3>
+    <div class="definition">
+        **MAN (Metropolitan Area Network):** ऐसा नेटवर्क जो किसी शहर या बड़े शहरी क्षेत्र में कई LAN को जोड़ सकता है।
+    </div>
+    <h4>विशेषताएँ</h4>
+    <ul>
+        <li>LAN से बड़ा क्षेत्र कवर करता है।</li>
+        <li>एक शहर या महानगर में उपयोग हो सकता है।</li>
+        <li>कई संस्थानों के नेटवर्क को जोड़ सकता है।</li>
+    </ul>
+    <div class="example">उदाहरण: किसी शहर में फैला हुआ संस्थागत नेटवर्क।</div>
+</div>
+
+<div class="note-box">
+    <h3>4. WAN क्या है?</h3>
+    <div class="definition">
+        **WAN (Wide Area Network):** ऐसा नेटवर्क जो बहुत बड़े भौगोलिक क्षेत्र, जैसे देश या पूरी दुनिया तक फैला हो सकता है।
+    </div>
+    <h4>विशेषताएँ</h4>
+    <ul>
+        <li>बहुत बड़े क्षेत्र में काम करता है।</li>
+        <li>अलग-अलग शहरों और देशों के नेटवर्क जोड़ सकता है।</li>
+        <li>कई प्रकार की संचार तकनीकों का उपयोग करता है।</li>
+    </ul>
+    <div class="example">उदाहरण: इंटरनेट एक विशाल WAN का उदाहरण है।</div>
+</div>
+
+<div class="note-box">
+    <h3>5. LAN, MAN और WAN में अंतर</h3>
+    <table>
+        <tr><th>आधार</th><th>LAN</th><th>MAN</th><th>WAN</th></tr>
+        <tr><td>पूरा नाम</td><td>Local Area Network</td><td>Metropolitan Area Network</td><td>Wide Area Network</td></tr>
+        <tr><td>क्षेत्र</td><td>छोटा</td><td>शहर</td><td>बहुत बड़ा</td></tr>
+        <tr><td>उदाहरण</td><td>स्कूल लैब</td><td>शहर का नेटवर्क</td><td>इंटरनेट</td></tr>
+    </table>
+</div>
+
+<div class="important">
+    **याद रखने की ट्रिक:** LAN = Local, MAN = Metropolitan, WAN = Wide। क्षेत्र के हिसाब से LAN छोटा, MAN मध्यम और WAN सबसे बड़ा होता है।
+</div>
+
+</section>
+
+<!-- TOPIC 5 -->
+<section class="topic-section">
+
+<h2 class="page-title">5. IP Address</h2>
+
+<div class="intro">
+    नेटवर्क में जुड़े प्रत्येक उपकरण की पहचान और उनके बीच डेटा पहुँचाने के लिए IP Address का उपयोग किया जाता है।
+</div>
+
+<div class="note-box">
+    <h3>1. IP Address क्या है?</h3>
+    <div class="definition">
+        **IP (Internet Protocol) Address:** नेटवर्क में किसी डिवाइस की पहचान करने और डेटा को सही स्थान तक पहुँचाने के लिए उपयोग किया जाने वाला तार्किक पता IP Address कहलाता है।
+    </div>
+    <div class="example">
+        IPv4 का उदाहरण: 192.168.1.1
+    </div>
+</div>
+
+<div class="note-box">
+    <h3>2. IP Address के प्रकार</h3>
+    <h4>A. IPv4</h4>
+    <ul>
+        <li>IPv4 का पूरा नाम Internet Protocol Version 4 है।</li>
+        <li>इसमें 32 बिट का पता होता है।</li>
+        <li>इसे चार भागों में लिखा जाता है।</li>
+        <li>हर भाग का मान 0 से 255 तक होता है।</li>
+    </ul>
+    <div class="example">उदाहरण: 192.168.0.1</div>
+
+    <h4>B. IPv6</h4>
+    <ul>
+        <li>IPv6 का पूरा नाम Internet Protocol Version 6 है।</li>
+        <li>इसमें 128 बिट का पता होता है।</li>
+        <li>इसे hexadecimal रूप में लिखा जाता है।</li>
+        <li>यह IPv4 की तुलना में बहुत अधिक पते उपलब्ध कराता है।</li>
+    </ul>
+    <div class="example">उदाहरण: 2001:db8::1</div>
+</div>
+
+<div class="note-box">
+    <h3>3. Public और Private IP Address</h3>
+    <table>
+        <tr><th>Public IP</th><th>Private IP</th></tr>
+        <tr><td>इंटरनेट पर नेटवर्क की पहचान के लिए उपयोग होता है।</td><td>स्थानीय नेटवर्क के अंदर उपकरणों की पहचान करता है।</td></tr>
+        <tr><td>इसे इंटरनेट सेवा प्रदाता आवंटित कर सकता है।</td><td>घर या ऑफिस के नेटवर्क में राउटर द्वारा आवंटित किया जा सकता है।</td></tr>
+    </table>
+</div>
+
+<div class="note-box">
+    <h3>4. Static और Dynamic IP</h3>
+    <ul>
+        <li><b>Static IP:</b> ऐसा IP Address जो सामान्यतः स्थायी रूप से निर्धारित रहता है।</li>
+        <li><b>Dynamic IP:</b> ऐसा IP Address जो नेटवर्क की व्यवस्था के अनुसार समय-समय पर बदल सकता है।</li>
+    </ul>
+</div>
+
+<div class="note-box">
+    <h3>5. IP Address का महत्व</h3>
+    <ul>
+        <li>नेटवर्क में डिवाइस की पहचान करना।</li>
+        <li>डेटा को सही डिवाइस तक पहुँचाना।</li>
+        <li>नेटवर्क संचार में सहायता करना।</li>
+        <li>इंटरनेट और स्थानीय नेटवर्क पर कनेक्शन बनाना।</li>
+    </ul>
+</div>
+
+<div class="important">
+    **याद रखें:** IPv4 = 32 Bit और IPv6 = 128 Bit। IP का पूरा नाम Internet Protocol है।
+</div>
+
+</section>
+
+<!-- TOPIC 6 -->
+<section class="topic-section">
+
+<h2 class="page-title">6. Network Devices</h2>
+
+<div class="intro">
+    Network Devices वे हार्डवेयर उपकरण हैं जो कंप्यूटरों और अन्य डिवाइसों को नेटवर्क से जोड़ने तथा डेटा के संचार में सहायता करते हैं।
+</div>
+
+<div class="note-box">
+    <h3>1. Modem क्या है?</h3>
+    <div class="definition">
+        **Modem (Modulator-Demodulator):** ऐसा उपकरण जो संचार माध्यम के अनुसार डिजिटल और एनालॉग संकेतों के बीच रूपांतरण करता है।
+    </div>
+    <div class="example">उदाहरण: कुछ प्रकार के इंटरनेट कनेक्शन में उपयोग होने वाला Modem।</div>
+</div>
+
+<div class="note-box">
+    <h3>2. Router क्या है?</h3>
+    <div class="definition">
+        **Router:** ऐसा नेटवर्क उपकरण जो अलग-अलग नेटवर्कों के बीच डेटा पैकेट को सही रास्ते से भेजने का काम करता है।
+    </div>
+    <ul>
+        <li>अलग-अलग नेटवर्क को जोड़ता है।</li>
+        <li>डेटा के लिए उचित रास्ता चुनता है।</li>
+        <li>घर में कई डिवाइसों को इंटरनेट से जोड़ सकता है।</li>
+    </ul>
+</div>
+
+<div class="note-box">
+    <h3>3. Switch क्या है?</h3>
+    <div class="definition">
+        **Switch:** LAN में कई डिवाइसों को जोड़ने वाला उपकरण है। यह MAC Address की सहायता से डेटा को सही डिवाइस तक भेजता है।
+    </div>
+    <div class="example">उदाहरण: ऑफिस में कई कंप्यूटरों को एक नेटवर्क से जोड़ना।</div>
+</div>
+
+<div class="note-box">
+    <h3>4. Hub क्या है?</h3>
+    <div class="definition">
+        **Hub:** LAN में कई डिवाइसों को जोड़ने वाला उपकरण है। यह प्राप्त डेटा को अपने सभी जुड़े हुए पोर्टों पर भेजता है।
+    </div>
+    <div class="important">Hub सामान्यतः डेटा को सभी पोर्टों पर भेजता है, जबकि Switch सही गंतव्य डिवाइस तक डेटा भेजता है।</div>
+</div>
+
+<div class="note-box">
+    <h3>5. Repeater क्या है?</h3>
+    <div class="definition">
+        **Repeater:** ऐसा उपकरण जो कमजोर नेटवर्क सिग्नल को दोबारा उत्पन्न करके उसकी पहुँच बढ़ाने में सहायता करता है।
+    </div>
+</div>
+
+<div class="note-box">
+    <h3>6. Bridge क्या है?</h3>
+    <div class="definition">
+        **Bridge:** ऐसा नेटवर्क उपकरण जो दो LAN सेगमेंट को जोड़ता है और MAC Address के आधार पर डेटा को आगे भेजता है।
+    </div>
+</div>
+
+<div class="note-box">
+    <h3>7. Network Interface Card (NIC)</h3>
+    <div class="definition">
+        **NIC:** कंप्यूटर या अन्य डिवाइस को नेटवर्क से जोड़ने वाला हार्डवेयर घटक Network Interface Card कहलाता है।
+    </div>
+    <ul>
+        <li>इसे Network Adapter भी कहते हैं।</li>
+        <li>यह Wired या Wireless हो सकता है।</li>
+        <li>इससे डिवाइस नेटवर्क में संचार कर पाता है।</li>
+    </ul>
+</div>
+
+<div class="note-box">
+    <h3>8. प्रमुख Network Devices में अंतर</h3>
+    <table>
+        <tr><th>Device</th><th>मुख्य कार्य</th></tr>
+        <tr><td>Modem</td><td>सिग्नल का रूपांतरण</td></tr>
+        <tr><td>Router</td><td>अलग नेटवर्कों के बीच डेटा भेजना</td></tr>
+        <tr><td>Switch</td><td>LAN में सही डिवाइस तक डेटा भेजना</td></tr>
+        <tr><td>Hub</td><td>डेटा सभी जुड़े पोर्टों पर भेजना</td></tr>
+        <tr><td>Repeater</td><td>सिग्नल को दोबारा उत्पन्न करना</td></tr>
+        <tr><td>Bridge</td><td>दो LAN सेगमेंट जोड़ना</td></tr>
+        <tr><td>NIC</td><td>डिवाइस को नेटवर्क से जोड़ना</td></tr>
+    </table>
+</div>
+
+<div class="important">
+    **याद रखें:** Router नेटवर्कों को जोड़ता है, Switch LAN में डेटा सही डिवाइस तक भेजता है और Hub डेटा सभी जुड़े पोर्टों पर भेजता है।
+</div>
+
+</section>
+
+<!-- MCQ TEST -->
+<section class="topic-section">
+
+<h2 class="page-title">📝 Chapter 06: Online MCQ Test</h2>
+
+<div class="intro">
+    अब अपनी तैयारी जाँचें। सभी प्रश्नों के सही उत्तर चुनें और Submit Test पर क्लिक करके अपना Score देखें।
+</div>
+
+<form id="quizForm">
+
+<div class="quiz-question">
+    <b>1. इंटरनेट क्या है?</b>
+    <label><input type="radio" name="q1" value="a"> एक ऑपरेटिंग सिस्टम</label>
+    <label><input type="radio" name="q1" value="b"> नेटवर्कों का विशाल नेटवर्क</label>
+    <label><input type="radio" name="q1" value="c"> एक प्रिंटर</label>
+    <label><input type="radio" name="q1" value="d"> एक प्रोग्रामिंग भाषा</label>
+</div>
+
+<div class="quiz-question">
+    <b>2. ARPANET की शुरुआत किस वर्ष हुई?</b>
+    <label><input type="radio" name="q2" value="a"> 1969</label>
+    <label><input type="radio" name="q2" value="b"> 1985</label>
+    <label><input type="radio" name="q2" value="c"> 1995</label>
+    <label><input type="radio" name="q2" value="d"> 2000</label>
+</div>
+
+<div class="quiz-question">
+    <b>3. WWW का आविष्कार किसने किया?</b>
+    <label><input type="radio" name="q3" value="a"> Bill Gates</label>
+    <label><input type="radio" name="q3" value="b"> Charles Babbage</label>
+    <label><input type="radio" name="q3" value="c"> Tim Berners-Lee</label>
+    <label><input type="radio" name="q3" value="d"> Steve Jobs</label>
+</div>
+
+<div class="quiz-question">
+    <b>4. निम्न में से Web Browser कौन है?</b>
+    <label><input type="radio" name="q4" value="a"> Google Chrome</label>
+    <label><input type="radio" name="q4" value="b"> Google Search</label>
+    <label><input type="radio" name="q4" value="c"> Yahoo Search</label>
+    <label><input type="radio" name="q4" value="d"> Bing Search</label>
+</div>
+
+<div class="quiz-question">
+    <b>5. निम्न में से Search Engine कौन है?</b>
+    <label><input type="radio" name="q5" value="a"> Windows</label>
+    <label><input type="radio" name="q5" value="b"> Google Search</label>
+    <label><input type="radio" name="q5" value="c"> MS Paint</label>
+    <label><input type="radio" name="q5" value="d"> Notepad</label>
+</div>
+
+<div class="quiz-question">
+    <b>6. URL का पूरा नाम क्या है?</b>
+    <label><input type="radio" name="q6" value="a"> Uniform Resource Locator</label>
+    <label><input type="radio" name="q6" value="b"> Universal Record Link</label>
+    <label><input type="radio" name="q6" value="c"> Uniform Read Language</label>
+    <label><input type="radio" name="q6" value="d"> User Resource Location</label>
+</div>
+
+<div class="quiz-question">
+    <b>7. Email का पूरा नाम क्या है?</b>
+    <label><input type="radio" name="q7" value="a"> Easy Mail</label>
+    <label><input type="radio" name="q7" value="b"> Electronic Mail</label>
+    <label><input type="radio" name="q7" value="c"> Electric Message</label>
+    <label><input type="radio" name="q7" value="d"> Extra Mail</label>
+</div>
+
+<div class="quiz-question">
+    <b>8. Email में BCC का पूरा नाम क्या है?</b>
+    <label><input type="radio" name="q8" value="a"> Basic Carbon Copy</label>
+    <label><input type="radio" name="q8" value="b"> Blind Carbon Copy</label>
+    <label><input type="radio" name="q8" value="c"> Best Computer Copy</label>
+    <label><input type="radio" name="q8" value="d"> Blind Computer Code</label>
+</div>
+
+<div class="quiz-question">
+    <b>9. LAN का पूरा नाम क्या है?</b>
+    <label><input type="radio" name="q9" value="a"> Large Area Network</label>
+    <label><input type="radio" name="q9" value="b"> Local Area Network</label>
+    <label><input type="radio" name="q9" value="c"> Long Area Network</label>
+    <label><input type="radio" name="q9" value="d"> Logical Area Network</label>
+</div>
+
+<div class="quiz-question">
+    <b>10. MAN का पूरा नाम क्या है?</b>
+    <label><input type="radio" name="q10" value="a"> Metropolitan Area Network</label>
+    <label><input type="radio" name="q10" value="b"> Main Area Network</label>
+    <label><input type="radio" name="q10" value="c"> Medium Access Network</label>
+    <label><input type="radio" name="q10" value="d"> Multiple Area Network</label>
+</div>
+
+<div class="quiz-question">
+    <b>11. WAN का पूरा नाम क्या है?</b>
+    <label><input type="radio" name="q11" value="a"> Wireless Area Network</label>
+    <label><input type="radio" name="q11" value="b"> Wide Area Network</label>
+    <label><input type="radio" name="q11" value="c"> Web Access Network</label>
+    <label><input type="radio" name="q11" value="d"> World Area Node</label>
+</div>
+
+<div class="quiz-question">
+    <b>12. इंटरनेट किस प्रकार के नेटवर्क का उदाहरण है?</b>
+    <label><input type="radio" name="q12" value="a"> LAN</label>
+    <label><input type="radio" name="q12" value="b"> PAN</label>
+    <label><input type="radio" name="q12" value="c"> WAN</label>
+    <label><input type="radio" name="q12" value="d"> केवल MAN</label>
+</div>
+
+<div class="quiz-question">
+    <b>13. IPv4 कितने बिट का होता है?</b>
+    <label><input type="radio" name="q13" value="a"> 16 बिट</label>
+    <label><input type="radio" name="q13" value="b"> 32 बिट</label>
+    <label><input type="radio" name="q13" value="c"> 64 बिट</label>
+    <label><input type="radio" name="q13" value="d"> 128 बिट</label>
+</div>
+
+<div class="quiz-question">
+    <b>14. IPv6 कितने बिट का होता है?</b>
+    <label><input type="radio" name="q14" value="a"> 32 बिट</label>
+    <label><input type="radio" name="q14" value="b"> 64 बिट</label>
+    <label><input type="radio" name="q14" value="c"> 128 बिट</label>
+    <label><input type="radio" name="q14" value="d"> 256 बिट</label>
+</div>
+
+<div class="quiz-question">
+    <b>15. IP का पूरा नाम क्या है?</b>
+    <label><input type="radio" name="q15" value="a"> Internet Protocol</label>
+    <label><input type="radio" name="q15" value="b"> Internal Program</label>
+    <label><input type="radio" name="q15" value="c"> Internet Program</label>
+    <label><input type="radio" name="q15" value="d"> Information Process</label>
+</div>
+
+<div class="quiz-question">
+    <b>16. अलग-अलग नेटवर्कों के बीच डेटा भेजने का काम कौन करता है?</b>
+    <label><input type="radio" name="q16" value="a"> Keyboard</label>
+    <label><input type="radio" name="q16" value="b"> Router</label>
+    <label><input type="radio" name="q16" value="c"> Monitor</label>
+    <label><input type="radio" name="q16" value="d"> Mouse</label>
+</div>
+
+<div class="quiz-question">
+    <b>17. Hub डेटा को कहाँ भेजता है?</b>
+    <label><input type="radio" name="q17" value="a"> केवल एक पोर्ट पर</label>
+    <label><input type="radio" name="q17" value="b"> सभी जुड़े पोर्टों पर</label>
+    <label><input type="radio" name="q17" value="c"> केवल इंटरनेट पर</label>
+    <label><input type="radio" name="q17" value="d"> कहीं नहीं</label>
+</div>
+
+<div class="quiz-question">
+    <b>18. LAN में MAC Address के आधार पर डेटा भेजने वाला उपकरण कौन है?</b>
+    <label><input type="radio" name="q18" value="a"> Switch</label>
+    <label><input type="radio" name="q18" value="b"> Monitor</label>
+    <label><input type="radio" name="q18" value="c"> Printer</label>
+    <label><input type="radio" name="q18" value="d"> Scanner</label>
+</div>
+
+<div class="quiz-question">
+    <b>19. कमजोर नेटवर्क सिग्नल को दोबारा उत्पन्न करने वाला उपकरण कौन है?</b>
+    <label><input type="radio" name="q19" value="a"> Router</label>
+    <label><input type="radio" name="q19" value="b"> Repeater</label>
+    <label><input type="radio" name="q19" value="c"> Keyboard</label>
+    <label><input type="radio" name="q19" value="d"> Printer</label>
+</div>
+
+<div class="quiz-question">
+    <b>20. NIC का मुख्य कार्य क्या है?</b>
+    <label><input type="radio" name="q20" value="a"> कंप्यूटर को नेटवर्क से जोड़ना</label>
+    <label><input type="radio" name="q20" value="b"> दस्तावेज प्रिंट करना</label>
+    <label><input type="radio" name="q20" value="c"> आवाज रिकॉर्ड करना</label>
+    <label><input type="radio" name="q20" value="d"> स्क्रीन दिखाना</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" class="submit-btn" style="background:#64748b;" onclick="resetQuiz()">Reset</button>
+
+<div class="result" id="result"></div>
+
+</form>
+
+</section>
+
+</main>
+</div>
+
+<!-- PREVIOUS / NEXT -->
+<div class="navigation">
+    <a href="computer-chapter-05.html">⬅ Previous Chapter</a>
+    <a href="computer-chapter-07.html">Next Chapter ➡</a>
+</div>
+
+<script>
+function showTopic(index,button){
+
+    document.querySelectorAll(".topic-section").forEach(function(section){
+        section.classList.remove("active");
+    });
+
+    document.querySelectorAll(".topic-btn").forEach(function(btn){
+        btn.classList.remove("active");
+    });
+
+    document.querySelectorAll(".topic-section")[index].classList.add("active");
+
+    if(button){
+        button.classList.add("active");
+    }
+
+    document.getElementById("sidebar").classList.remove("show");
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("show");
+}
+
+function checkQuiz(){
+
+    const answers = {
+        q1:"b",
+        q2:"a",
+        q3:"c",
+        q4:"a",
+        q5:"b",
+        q6:"a",
+        q7:"b",
+        q8:"b",
+        q9:"b",
+        q10:"a",
+        q11:"b",
+        q12:"c",
+        q13:"b",
+        q14:"c",
+        q15:"a",
+        q16:"b",
+        q17:"b",
+        q18:"a",
+        q19:"b",
+        q20:"a"
+    };
+
+    let score = 0;
+    let attempted = 0;
+    let total = Object.keys(answers).length;
+
+    for(let question in answers){
+
+        let selected = document.querySelector(
+            'input[name="'+question+'"]:checked'
+        );
+
+        if(selected){
+            attempted++;
+
+            if(selected.value === answers[question]){
+                score++;
+            }
+        }
+    }
+
+    let percentage = Math.round((score/total)*100);
+
+    let message = "";
+
+    if(percentage >= 80){
+        message = "बहुत अच्छा! आपकी तैयारी शानदार है।";
+    }
+    else if(percentage >= 50){
+        message = "अच्छा प्रयास! थोड़ी और तैयारी करें।";
+    }
+    else{
+        message = "कोई बात नहीं! नोट्स दोबारा पढ़कर फिर प्रयास करें।";
+    }
+
+    let result = document.getElementById("result");
+
+    result.style.display = "block";
+
+    result.innerHTML =
+        "🎯 आपका Result<br><br>" +
+        "कुल प्रश्न: " + total + "<br>" +
+        "Attempt किए: " + attempted + "<br>" +
+        "सही उत्तर: " + score + "<br>" +
+        "गलत / छोड़े गए: " + (total-score) + "<br>" +
+        "Percentage: " + percentage + "%<br><br>" +
+        message;
+
+    result.scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+}
+
+function resetQuiz(){
+    document.getElementById("result").style.display="none";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 04 - Operating System | NRT Study Zone</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+    font-family:Arial,"Noto Sans Devanagari",sans-serif;
+    background:#f1f5f9;
+    color:#263238;
+    line-height:1.7;
+}
+.topbar{
+    background:linear-gradient(120deg,#172554,#2563eb,#06b6d4);
+    color:white;
+    padding:18px;
+    text-align:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 3px 12px #0002;
+}
+.topbar h1{font-size:23px}
+.topbar p{font-size:13px;color:#dbeafe}
+.menu-btn{
+    display:none;
+    background:#fff;
+    color:#1d4ed8;
+    border:0;
+    padding:9px 15px;
+    border-radius:8px;
+    font-weight:bold;
+    margin-top:10px;
+}
+.layout{display:flex;min-height:calc(100vh - 90px)}
+.sidebar{
+    width:260px;
+    background:#fff;
+    padding:18px 12px;
+    border-right:1px solid #ddd;
+    position:sticky;
+    top:105px;
+    height:calc(100vh - 105px);
+    overflow-y:auto;
+}
+.sidebar h3{
+    color:#1d4ed8;
+    padding:8px;
+    font-size:17px;
+}
+.group{
+    margin:8px 0;
+    border:1px solid #dbeafe;
+    border-radius:10px;
+    overflow:hidden;
+}
+.group-title{
+    padding:10px;
+    background:#eff6ff;
+    font-weight:bold;
+    color:#1e40af;
+}
+.nav-btn{
+    width:100%;
+    padding:10px;
+    border:0;
+    background:white;
+    text-align:left;
+    cursor:pointer;
+    color:#334155;
+    font-size:14px;
+    border-top:1px solid #eee;
+}
+.nav-btn:hover,.nav-btn.active{
+    background:#dbeafe;
+    color:#1d4ed8;
+    font-weight:bold;
+}
+.main{
+    flex:1;
+    padding:25px;
+    max-width:1100px;
+    margin:auto;
+    width:100%;
+}
+.topic{display:none;animation:fade .3s}
+.topic.active{display:block}
+@keyframes fade{
+    from{opacity:0;transform:translateY(8px)}
+    to{opacity:1;transform:translateY(0)}
+}
+.topic h2{
+    color:#1d4ed8;
+    font-size:25px;
+    margin-bottom:15px;
+    border-bottom:3px solid #60a5fa;
+    padding-bottom:8px;
+}
+h3{color:#0f766e;margin:18px 0 8px}
+p{margin:8px 0}
+.card{
+    background:white;
+    padding:17px;
+    border-radius:12px;
+    margin:14px 0;
+    box-shadow:0 3px 12px #0000000c;
+    border-left:5px solid #3b82f6;
+}
+.definition{
+    background:#eff6ff;
+    border-left-color:#2563eb;
+}
+.example{
+    background:#ecfdf5;
+    border-left-color:#10b981;
+}
+.important{
+    background:#fff7ed;
+    border-left-color:#f97316;
+}
+.note{
+    background:#f5f3ff;
+    border-left-color:#8b5cf6;
+}
+ul,ol{padding-left:24px;margin:8px 0}
+li{margin:5px 0}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:12px 0;
+    background:white;
+}
+th,td{
+    border:1px solid #cbd5e1;
+    padding:10px;
+    text-align:left;
+}
+th{background:#dbeafe;color:#1e40af}
+.navigation{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:30px;
+}
+.navigation button,.quiz-btn{
+    padding:11px 18px;
+    border:0;
+    border-radius:8px;
+    color:white;
+    background:#2563eb;
+    cursor:pointer;
+    font-weight:bold;
+}
+.navigation button:disabled{background:#94a3b8}
+.quiz-question{
+    background:#fff;
+    padding:14px;
+    margin:12px 0;
+    border-radius:10px;
+    border:1px solid #ddd;
+}
+.quiz-question label{
+    display:block;
+    padding:5px;
+    cursor:pointer;
+}
+.result{
+    margin-top:15px;
+    font-weight:bold;
+    color:#047857;
+}
+.overlay{
+    display:none;
+}
+@media(max-width:750px){
+    .menu-btn{display:inline-block}
+    .layout{display:block}
+    .sidebar{
+        position:fixed;
+        left:-280px;
+        top:0;
+        width:270px;
+        height:100vh;
+        z-index:200;
+        transition:.3s;
+        box-shadow:3px 0 15px #0002;
+    }
+    .sidebar.show{left:0}
+    .overlay.show{
+        display:block;
+        position:fixed;
+        inset:0;
+        background:#0007;
+        z-index:150;
+    }
+    .main{padding:16px}
+    .topic h2{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <h1>💻 NRT STUDY ZONE</h1>
+    <p>Class 10 / Computer Science / Chapter 04</p>
+    <button class="menu-btn" onclick="toggleMenu()">☰ Topics</button>
+</header>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+    <h3>📁 Chapter 04 Topics</h3>
+
+    <div class="group">
+        <div class="group-title">📂 Operating System</div>
+        <button class="nav-btn active" onclick="showTopic(0)">1. OS Introduction</button>
+        <button class="nav-btn" onclick="showTopic(1)">2. Functions of OS</button>
+        <button class="nav-btn" onclick="showTopic(2)">3. Windows</button>
+        <button class="nav-btn" onclick="showTopic(3)">4. Linux</button>
+        <button class="nav-btn" onclick="showTopic(4)">5. File & Folder Management</button>
+    </div>
+
+    <div class="card note">
+        <b>📘 Study Tip</b>
+        <p>सभी Topics को क्रम से पढ़ें और अंत में Quiz हल करें।</p>
+    </div>
+</aside>
+
+<main class="main">
+
+<!-- TOPIC 1 -->
+<section class="topic active">
+<h2>1. Operating System Introduction</h2>
+
+<div class="card definition">
+<h3>📖 Operating System क्या है?</h3>
+<p>Operating System (OS) एक System Software है, जो User और Computer Hardware के बीच Interface का कार्य करता है। यह कंप्यूटर के सभी संसाधनों को नियंत्रित और व्यवस्थित करता है।</p>
+</div>
+
+<div class="card example">
+<h3>💡 उदाहरण</h3>
+<p>जैसे Windows, Linux, Android और macOS। जब हम कंप्यूटर चालू करके कोई प्रोग्राम चलाते हैं, तो Operating System उसकी प्रक्रिया को संभालता है।</p>
+</div>
+
+<h3>Operating System की आवश्यकता</h3>
+<ul>
+<li>कंप्यूटर को आसानी से चलाने के लिए।</li>
+<li>Hardware और Software के बीच तालमेल बनाने के लिए।</li>
+<li>Files और Folders को व्यवस्थित रखने के लिए।</li>
+<li>एक साथ कई कार्यों को संभालने के लिए।</li>
+<li>कंप्यूटर की सुरक्षा और नियंत्रण के लिए।</li>
+</ul>
+
+<h3>Operating System के उदाहरण</h3>
+<table>
+<tr><th>OS</th><th>उपयोग</th></tr>
+<tr><td>Windows</td><td>Desktop और Laptop</td></tr>
+<tr><td>Linux</td><td>Computer और Server</td></tr>
+<tr><td>Android</td><td>Smartphone और Tablet</td></tr>
+<tr><td>macOS</td><td>Apple Mac Computer</td></tr>
+<tr><td>iOS</td><td>Apple iPhone</td></tr>
+</table>
+
+<div class="card important">
+<h3>⭐ याद रखने योग्य बातें</h3>
+<ul>
+<li>OS का पूरा नाम Operating System है।</li>
+<li>Operating System एक System Software है।</li>
+<li>OS User और Hardware के बीच Interface है।</li>
+<li>बिना OS के सामान्य उपयोगकर्ता के लिए कंप्यूटर चलाना कठिन होता है।</li>
+</ul>
+</div>
+</section>
+
+<!-- TOPIC 2 -->
+<section class="topic">
+<h2>2. Functions of Operating System</h2>
+
+<div class="card definition">
+<h3>📖 OS के कार्य</h3>
+<p>Operating System कंप्यूटर के Hardware और Software को नियंत्रित करता है तथा विभिन्न कार्यों को सही तरीके से पूरा करवाता है।</p>
+</div>
+
+<h3>1. Process Management (प्रक्रिया प्रबंधन)</h3>
+<p>यह कंप्यूटर में चल रहे Programs और Processes को नियंत्रित करता है।</p>
+<div class="card example">उदाहरण: एक साथ Browser और Music Player चलाना।</div>
+
+<h3>2. Memory Management (मेमोरी प्रबंधन)</h3>
+<p>यह RAM को Programs के बीच आवश्यकता के अनुसार बाँटता और खाली मेमोरी का प्रबंधन करता है।</p>
+
+<h3>3. File Management (फाइल प्रबंधन)</h3>
+<p>यह Files और Folders को बनाना, हटाना, कॉपी करना और व्यवस्थित करना संभव बनाता है।</p>
+
+<h3>4. Device Management (डिवाइस प्रबंधन)</h3>
+<p>यह Keyboard, Mouse, Printer और अन्य उपकरणों को नियंत्रित करने में सहायता करता है।</p>
+
+<h3>5. Security Management (सुरक्षा प्रबंधन)</h3>
+<p>यह Password और User Permissions जैसी सुविधाओं द्वारा सिस्टम की सुरक्षा में सहायता करता है।</p>
+
+<h3>6. User Interface (यूजर इंटरफेस)</h3>
+<p>यह User को कंप्यूटर के साथ संवाद करने की सुविधा देता है।</p>
+
+<h3>7. CPU Scheduling</h3>
+<p>यह तय करने में सहायता करता है कि CPU किस Process को कब समय देगा।</p>
+
+<div class="card important">
+<h3>⭐ OS के मुख्य कार्य याद रखें</h3>
+<p>Process, Memory, File, Device, Security और User Interface Management.</p>
+</div>
+</section>
+
+<!-- TOPIC 3 -->
+<section class="topic">
+<h2>3. Windows Operating System</h2>
+
+<div class="card definition">
+<h3>📖 Windows क्या है?</h3>
+<p>Windows एक लोकप्रिय Graphical User Interface (GUI) आधारित Operating System है, जिसे Microsoft कंपनी ने विकसित किया है।</p>
+</div>
+
+<div class="card example">
+<h3>💡 उदाहरण</h3>
+<p>Windows 7, Windows 8, Windows 10 और Windows 11 इसके अलग-अलग Versions हैं।</p>
+</div>
+
+<h3>Windows की मुख्य विशेषताएँ</h3>
+<ol>
+<li>GUI आधारित Interface।</li>
+<li>Mouse और Keyboard से संचालन।</li>
+<li>Multitasking की सुविधा।</li>
+<li>Files और Folders का आसान प्रबंधन।</li>
+<li>कई प्रकार के Software का Support।</li>
+<li>Internet और Networking की सुविधा।</li>
+</ol>
+
+<h3>Windows Desktop के मुख्य भाग</h3>
+<table>
+<tr><th>भाग</th><th>कार्य</th></tr>
+<tr><td>Desktop</td><td>कंप्यूटर की मुख्य स्क्रीन।</td></tr>
+<tr><td>Icons</td><td>Programs और Files के छोटे चित्र।</td></tr>
+<tr><td>Taskbar</td><td>चल रहे Apps और Shortcuts दिखाता है।</td></tr>
+<tr><td>Start Menu</td><td>Apps और Settings खोलने का स्थान।</td></tr>
+<tr><td>Recycle Bin</td><td>हटाई गई Files को अस्थायी रूप से रखता है।</td></tr>
+<tr><td>File Explorer</td><td>Files और Folders देखने का साधन।</td></tr>
+</table>
+
+<h3>Windows के लाभ</h3>
+<ul>
+<li>इसे सीखना और उपयोग करना आसान है।</li>
+<li>बहुत सारे Software उपलब्ध हैं।</li>
+<li>Hardware Devices का व्यापक Support।</li>
+<li>घर, स्कूल और ऑफिस में उपयोगी।</li>
+</ul>
+
+<div class="card important">
+<h3>⭐ महत्वपूर्ण तथ्य</h3>
+<p>Windows को Microsoft ने विकसित किया है। इसका Interface GUI पर आधारित है।</p>
+</div>
+</section>
+
+<!-- TOPIC 4 -->
+<section class="topic">
+<h2>4. Linux Operating System</h2>
+
+<div class="card definition">
+<h3>📖 Linux क्या है?</h3>
+<p>Linux एक Open Source Operating System Kernel है। Linux Kernel पर आधारित Operating Systems को सामान्य रूप से Linux Distributions कहा जाता है।</p>
+</div>
+
+<div class="card example">
+<h3>💡 Linux के उदाहरण</h3>
+<p>Ubuntu, Fedora, Debian और Linux Mint लोकप्रिय Linux Distributions हैं।</p>
+</div>
+
+<h3>Linux की विशेषताएँ</h3>
+<ol>
+<li>Open Source: इसका Source Code उपलब्ध होता है।</li>
+<li>Multiuser: कई Users को Support कर सकता है।</li>
+<li>Multitasking: एक समय में कई कार्य कर सकता है।</li>
+<li>Security: इसमें User Permissions जैसी सुविधाएँ होती हैं।</li>
+<li>Customization: इसे अपनी आवश्यकता के अनुसार बदला जा सकता है।</li>
+<li>Networking: Server और Network में व्यापक उपयोग।</li>
+</ol>
+
+<h3>Linux का उपयोग</h3>
+<ul>
+<li>Servers में।</li>
+<li>Supercomputers में।</li>
+<li>Software Development में।</li>
+<li>Networking और Cloud Computing में।</li>
+<li>Personal Computers में।</li>
+</ul>
+
+<h3>Windows और Linux में अंतर</h3>
+<table>
+<tr><th>Windows</th><th>Linux</th></tr>
+<tr><td>Microsoft द्वारा विकसित।</td><td>Open Source Kernel पर आधारित।</td></tr>
+<tr><td>आमतौर पर Proprietary।</td><td>कई Distributions Open Source हैं।</td></tr>
+<tr><td>GUI का व्यापक उपयोग।</td><td>GUI और Command Line दोनों।</td></tr>
+<tr><td>Windows के अलग-अलग Versions।</td><td>Ubuntu, Fedora आदि Distributions।</td></tr>
+</table>
+
+<div class="card important">
+<h3>⭐ याद रखें</h3>
+<ul>
+<li>Linux की शुरुआत Linus Torvalds ने की थी।</li>
+<li>Linux Kernel Open Source है।</li>
+<li>Ubuntu एक लोकप्रिय Linux Distribution है।</li>
+</ul>
+</div>
+</section>
+
+<!-- TOPIC 5 -->
+<section class="topic">
+<h2>5. File and Folder Management</h2>
+
+<div class="card definition">
+<h3>📖 File क्या है?</h3>
+<p>File कंप्यूटर में Data या Information को संग्रहित करने की एक इकाई है। इसमें Text, Image, Audio, Video या अन्य प्रकार की जानकारी हो सकती है।</p>
+</div>
+
+<div class="card definition">
+<h3>📖 Folder क्या है?</h3>
+<p>Folder एक Container होता है, जिसमें Files और अन्य Folders को व्यवस्थित करके रखा जाता है।</p>
+</div>
+
+<div class="card example">
+<h3>💡 उदाहरण</h3>
+<p>जैसे एक स्कूल बैग में अलग-अलग किताबें रखी जाती हैं, वैसे ही एक Folder में कई Files रखी जा सकती हैं।</p>
+</div>
+
+<h3>File और Folder में अंतर</h3>
+<table>
+<tr><th>File</th><th>Folder</th></tr>
+<tr><td>इसमें Data होता है।</td><td>इसमें Files और Subfolders होते हैं।</td></tr>
+<tr><td>उदाहरण: notes.txt</td><td>उदाहरण: Study Notes</td></tr>
+<tr><td>इसका अपना File Format हो सकता है।</td><td>यह Files को व्यवस्थित करता है।</td></tr>
+</table>
+
+<h3>File और Folder के मुख्य कार्य</h3>
+<ul>
+<li>Create – नई File या Folder बनाना।</li>
+<li>Open – File या Folder खोलना।</li>
+<li>Copy – उसकी दूसरी प्रति बनाना।</li>
+<li>Cut – स्थान बदलने के लिए चुनना।</li>
+<li>Paste – Copy या Cut की गई वस्तु रखना।</li>
+<li>Rename – नाम बदलना।</li>
+<li>Delete – हटाना।</li>
+</ul>
+
+<h3>महत्वपूर्ण Keyboard Shortcuts</h3>
+<table>
+<tr><th>Shortcut</th><th>कार्य</th></tr>
+<tr><td>Ctrl + C</td><td>Copy</td></tr>
+<tr><td>Ctrl + X</td><td>Cut</td></tr>
+<tr><td>Ctrl + V</td><td>Paste</td></tr>
+<tr><td>Ctrl + Z</td><td>Undo</td></tr>
+<tr><td>Ctrl + A</td><td>Select All</td></tr>
+<tr><td>F2</td><td>Rename</td></tr>
+<tr><td>Delete</td><td>चुनी हुई वस्तु हटाना</td></tr>
+<tr><td>Ctrl + Shift + N</td><td>नया Folder बनाना</td></tr>
+</table>
+
+<h3>File Extensions के उदाहरण</h3>
+<table>
+<tr><th>Extension</th><th>File Type</th></tr>
+<tr><td>.txt</td><td>Text File</td></tr>
+<tr><td>.docx</td><td>Word Document</td></tr>
+<tr><td>.xlsx</td><td>Excel File</td></tr>
+<tr><td>.pptx</td><td>PowerPoint File</td></tr>
+<tr><td>.jpg</td><td>Image File</td></tr>
+<tr><td>.mp3</td><td>Audio File</td></tr>
+<tr><td>.mp4</td><td>Video File</td></tr>
+<tr><td>.pdf</td><td>PDF Document</td></tr>
+</table>
+
+<div class="card important">
+<h3>⭐ महत्वपूर्ण बातें</h3>
+<ul>
+<li>File में Data संग्रहित होता है।</li>
+<li>Folder Files को व्यवस्थित रखता है।</li>
+<li>File Explorer का उपयोग Files और Folders के प्रबंधन में होता है।</li>
+<li>Ctrl + C का उपयोग Copy के लिए होता है।</li>
+<li>Ctrl + V का उपयोग Paste के लिए होता है।</li>
+</ul>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section class="topic">
+<h2>📝 Chapter 04 – Practice Quiz</h2>
+<p>नीचे दिए गए प्रश्नों को हल करके अपनी तैयारी जाँचें।</p>
+
+<div id="quiz"></div>
+<button class="quiz-btn" onclick="checkQuiz()">Submit Quiz</button>
+<button class="quiz-btn" style="background:#64748b" onclick="resetQuiz()">Reset</button>
+<div class="result" id="result"></div>
+</section>
+
+<div class="navigation">
+<button id="prev" onclick="changeTopic(-1)">← Previous</button>
+<button id="next" onclick="changeTopic(1)">Next →</button>
+</div>
+
+</main>
+</div>
+
+<script>
+let current=0;
+const topics=document.querySelectorAll(".topic");
+const navButtons=document.querySelectorAll(".nav-btn");
+
+function showTopic(index){
+    current=index;
+    topics.forEach((t,i)=>t.classList.toggle("active",i===index));
+    navButtons.forEach((b,i)=>b.classList.toggle("active",i===index));
+    document.getElementById("prev").disabled=index===0;
+    document.getElementById("next").disabled=index===topics.length-1;
+    document.getElementById("sidebar").classList.remove("show");
+    document.getElementById("overlay").classList.remove("show");
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+function changeTopic(step){
+    let next=current+step;
+    if(next>=0 && next<topics.length)showTopic(next);
+}
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("show");
+    document.getElementById("overlay").classList.toggle("show");
+}
+
+const questions=[
+{q:"Operating System किस प्रकार का Software है?",o:["Application Software","System Software","Utility Software","Gaming Software"],a:1},
+{q:"OS का पूरा नाम क्या है?",o:["Open Software","Operating System","Online System","Output Software"],a:1},
+{q:"Windows किस कंपनी द्वारा विकसित किया गया है?",o:["Google","Apple","Microsoft","IBM"],a:2},
+{q:"Linux किस प्रकार का Operating System है?",o:["Open Source","केवल Paid","केवल Gaming","केवल Mobile"],a:0},
+{q:"Ubuntu किसका उदाहरण है?",o:["Windows Version","Linux Distribution","Browser","Antivirus"],a:1},
+{q:"कंप्यूटर की RAM का प्रबंधन कौन करता है?",o:["Paint","Operating System","Keyboard","Monitor"],a:1},
+{q:"Deleted Files Windows में अस्थायी रूप से कहाँ जाती हैं?",o:["Desktop","Taskbar","Recycle Bin","Start Menu"],a:2},
+{q:"Copy करने की Shortcut Key क्या है?",o:["Ctrl + X","Ctrl + C","Ctrl + V","Ctrl + Z"],a:1},
+{q:"नई Folder बनाने की Shortcut Key क्या है?",o:["Ctrl + Shift + N","Ctrl + P","Alt + F4","Ctrl + A"],a:0},
+{q:"File में क्या संग्रहित होता है?",o:["केवल Folder","Data और Information","केवल Hardware","केवल Icons"],a:1},
+{q:"GUI का पूरा नाम क्या है?",o:["General User Internet","Graphical User Interface","Global Utility Input","Graphic Unit Information"],a:1},
+{q:"Linux Kernel की शुरुआत किसने की?",o:["Bill Gates","Steve Jobs","Linus Torvalds","Mark Zuckerberg"],a:2},
+{q:"Files को व्यवस्थित रखने के लिए क्या उपयोग होता है?",o:["Folder","Mouse","CPU","Printer"],a:0},
+{q:"Rename करने की Shortcut Key क्या है?",o:["F1","F2","F5","F12"],a:1},
+{q:"Ctrl + V का उपयोग किसके लिए होता है?",o:["Copy","Cut","Paste","Delete"],a:2}
+];
+
+function loadQuiz(){
+    const box=document.getElementById("quiz");
+    box.innerHTML=questions.map((q,i)=>`
+    <div class="quiz-question">
+    <b>${i+1}. ${q.q}</b>
+    ${q.o.map((option,j)=>`
+    <label><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${option}</label>
+    `).join("")}
+    </div>`).join("");
+}
+function checkQuiz(){
+    let score=0,answered=0;
+    questions.forEach((q,i)=>{
+        let selected=document.querySelector('input[name="q'+i+'"]:checked');
+        if(selected){
+            answered++;
+            if(Number(selected.value)===q.a)score++;
+        }
+    });
+    document.getElementById("result").innerHTML=
+    "आपका Score: "+score+" / "+questions.length+
+    "<br>Attempted: "+answered+" / "+questions.length+
+    (answered===questions.length?"<br>"+(score>=10?"बहुत अच्छा! 🎉":"अच्छी कोशिश! फिर से अभ्यास करें।"):"<br>बाकी प्रश्न भी हल करें।");
+}
+function resetQuiz(){
+    document.querySelectorAll('#quiz input').forEach(input=>input.checked=false);
+    document.getElementById("result").innerHTML="";
+}
+loadQuiz();
+showTopic(0);
+</script>
+
+</body>
+</html>
